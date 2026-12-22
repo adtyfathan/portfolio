@@ -1,0 +1,616 @@
+/* Editorial Circular Split-Roll Tech Stack — inherits global theme tokens */
+.ts-section {
+  --ts-bg: var(--background);
+  --ts-ink: var(--foreground);
+  --ts-muted: var(--muted-foreground);
+  --ts-card: var(--card);
+  --ts-paper: var(--paper);
+  --ts-line: var(--border);
+  --ts-accent: var(--brand);
+  --ts-display: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --ts-body: var(--font-figtree), var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --ts-mono: var(--font-mono), ui-monospace, "Courier New", monospace;
+  --ts-gutter: 16px;
+  --ts-card-size: 152px;
+  --ts-ease: cubic-bezier(0.23, 1, 0.32, 1);
+
+  position: relative;
+  width: 100%;
+  background: var(--ts-bg);
+  color: var(--ts-ink);
+  font-family: var(--ts-body);
+  border-top: 1px solid var(--ts-line);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+@media (min-width: 640px) {
+  .ts-section {
+    --ts-gutter: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ts-section {
+    --ts-gutter: 40px;
+  }
+}
+
+.ts-wrap {
+  width: min(100% - 2 * var(--ts-gutter), 1440px);
+  margin-inline: auto;
+}
+
+/* Editorial Header & Filter Row */
+.ts-head {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+@media (min-width: 1024px) {
+  .ts-head {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+}
+
+.ts-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  margin: 0 0 0.45rem;
+  font-family: var(--ts-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ts-muted);
+}
+
+.ts-eyebrow-sep {
+  color: var(--ts-accent);
+}
+
+.ts-title {
+  margin: 0;
+  font-family: var(--ts-display);
+  font-size: clamp(2.15rem, 4.2cqi, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* Filter Tabs */
+.ts-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ts-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 36px;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--ts-line);
+  background: transparent;
+  color: var(--ts-muted);
+  font-family: var(--ts-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.25s var(--ts-ease),
+    border-color 0.25s var(--ts-ease),
+    color 0.25s var(--ts-ease);
+}
+
+.ts-filter-btn:hover {
+  border-color: color-mix(in oklab, var(--ts-ink) 38%, transparent);
+  color: var(--ts-ink);
+}
+
+.ts-filter-btn:focus-visible {
+  outline: 2px solid var(--ts-accent);
+  outline-offset: 2px;
+}
+
+.ts-filter-btn[aria-pressed="true"] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.ts-filter-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ts-accent);
+}
+
+.ts-filter-count {
+  opacity: 0.65;
+  font-size: 10px;
+}
+
+/* Desktop Sticky Circular Split-Roll Track */
+.ts-roll-track {
+  position: relative;
+  width: 100%;
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .ts-roll-track {
+    display: block;
+  }
+}
+
+.ts-roll-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding-block: clamp(1.25rem, 2.4vh, 2rem) clamp(0.75rem, 1.5vh, 1.25rem);
+}
+
+.ts-roll-sticky > .ts-wrap {
+  position: relative;
+  z-index: 50;
+}
+
+.ts-roll-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.ts-roll-stage::before,
+.ts-roll-stage::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: clamp(120px, 22vh, 220px);
+  pointer-events: none;
+  z-index: 45;
+}
+
+.ts-roll-stage::before {
+  top: 0;
+  background: linear-gradient(
+    to bottom,
+    var(--ts-bg) 0%,
+    var(--ts-bg) 34%,
+    color-mix(in oklab, var(--ts-bg) 78%, transparent) 62%,
+    transparent 100%
+  );
+}
+
+.ts-roll-stage::after {
+  bottom: 0;
+  background: linear-gradient(
+    to top,
+    var(--ts-bg) 0%,
+    var(--ts-bg) 34%,
+    color-mix(in oklab, var(--ts-bg) 78%, transparent) 62%,
+    transparent 100%
+  );
+}
+
+/* Center subtle editorial guide mark */
+.ts-axis-guide {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ts-axis-line {
+  width: 1px;
+  height: 44px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--ts-line),
+    transparent
+  );
+}
+
+.ts-axis-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ts-accent);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--ts-accent) 18%, transparent);
+}
+
+.ts-column {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50%;
+  height: 100%;
+}
+
+.ts-arc {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.ts-left-item {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin-left: -140px;
+  margin-top: -36px;
+  min-width: 280px;
+  white-space: nowrap;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.ts-left-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  font-family: var(--ts-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ts-muted);
+}
+
+.ts-left-meta-dot {
+  color: var(--ts-accent);
+}
+
+.ts-left-name {
+  font-family: var(--ts-display);
+  font-size: clamp(30px, 3.2vw, 54px);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--ts-ink);
+}
+
+.ts-left-tagline {
+  font-family: var(--ts-body);
+  font-size: 13.5px;
+  font-weight: 400;
+  color: var(--ts-muted);
+}
+
+.ts-right-item {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--ts-card-size);
+  height: var(--ts-card-size);
+  margin-left: calc(var(--ts-card-size) * -0.5);
+  margin-top: calc(var(--ts-card-size) * -0.5);
+  will-change: transform, opacity;
+}
+
+.ts-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  background: var(--ts-card);
+  border: 1px solid var(--ts-line);
+  display: grid;
+  place-items: center;
+  padding: 28%;
+  box-shadow:
+    0 24px 48px -20px rgb(23 20 18 / 0.22),
+    0 6px 16px -6px rgb(23 20 18 / 0.1);
+  overflow: hidden;
+}
+
+.dark .ts-card {
+  box-shadow:
+    0 28px 54px -18px rgb(0 0 0 / 0.65),
+    0 8px 18px -6px rgb(0 0 0 / 0.4);
+}
+
+.ts-card-index {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  font-family: var(--ts-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  color: var(--ts-muted);
+}
+
+.ts-card-badge {
+  position: absolute;
+  bottom: 10px;
+  right: 12px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ts-accent);
+  opacity: 0.75;
+}
+
+.ts-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.ts-monogram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  background: var(--ts-paper);
+  border: 1px solid var(--ts-line);
+  font-family: var(--ts-display);
+  font-size: clamp(22px, 2vw, 30px);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--ts-ink);
+}
+
+.ts-monogram-dot {
+  color: var(--ts-accent);
+}
+
+/* Mobile / Reduced-Motion Header (shown when sticky roll is hidden) */
+.ts-mobile-head {
+  padding-top: clamp(3.5rem, 8vw, 5rem);
+}
+
+@media (min-width: 1024px) {
+  .ts-mobile-head {
+    display: none;
+  }
+}
+
+.ts-section[data-reduced="true"] .ts-roll-track {
+  display: none;
+}
+
+.ts-section[data-reduced="true"] .ts-mobile-head {
+  display: block;
+}
+
+/* Complete Stack Index: visible on mobile/tablet & reduced-motion; sr-only on desktop */
+.ts-directory {
+  padding: 2rem 0 clamp(3.5rem, 7vw, 5.5rem);
+}
+
+@media (min-width: 1024px) {
+  .ts-section[data-reduced="false"] .ts-directory {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+.ts-section[data-reduced="true"] .ts-directory {
+  padding-top: 2.25rem;
+}
+
+.ts-directory-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: clamp(1.75rem, 3.2vw, 2.75rem);
+}
+
+.ts-directory-label {
+  margin: 0;
+  font-family: var(--ts-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ts-muted);
+}
+
+.ts-directory-count {
+  margin: 0;
+  font-family: var(--ts-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ts-muted);
+}
+
+.ts-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem 1.75rem;
+}
+
+@media (min-width: 640px) {
+  .ts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .ts-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem;
+  }
+}
+
+.ts-cat-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.ts-cat-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--ts-line);
+}
+
+.ts-cat-title {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  font-family: var(--ts-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.ts-cat-num {
+  font-family: var(--ts-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ts-accent);
+}
+
+.ts-cat-total {
+  font-family: var(--ts-mono);
+  font-size: 11px;
+  color: var(--ts-muted);
+}
+
+.ts-cat-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.ts-tile {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 12px;
+  background: var(--ts-card);
+  border: 1px solid var(--ts-line);
+  transition:
+    border-color 0.25s var(--ts-ease),
+    transform 0.25s var(--ts-ease);
+}
+
+@media (hover: hover) {
+  .ts-tile:hover {
+    border-color: color-mix(in oklab, var(--ts-accent) 45%, var(--ts-line));
+    transform: translateY(-1px);
+  }
+}
+
+.ts-tile-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 8px;
+  background: var(--ts-paper);
+  padding: 5px;
+  overflow: hidden;
+}
+
+.ts-tile-monogram {
+  font-family: var(--ts-display);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ts-ink);
+}
+
+.ts-tile-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ts-tile-name {
+  font-family: var(--ts-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ts-ink);
+}
+
+.ts-tile-tag {
+  font-family: var(--ts-body);
+  font-size: 0.76rem;
+  color: var(--ts-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-roll-track {
+    display: none;
+  }
+
+  .ts-mobile-head {
+    display: block;
+  }
+
+  .ts-section[data-reduced="false"] .ts-directory,
+  .ts-directory {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    padding: 2.25rem 0 clamp(3.5rem, 7vw, 5.5rem);
+  }
+}

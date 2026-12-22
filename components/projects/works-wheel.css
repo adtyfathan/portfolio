@@ -1,0 +1,260 @@
+/* Minimal Sticky Scroll-Driven WorksWheel — aligned with reference/works-wheel.tsx & global theme */
+.ww-track {
+  position: relative;
+  width: 100%;
+}
+
+.ww-sticky {
+  --ww-bg: var(--background);
+  --ww-ink: var(--foreground);
+  --ww-muted: var(--muted-foreground);
+  --ww-accent: var(--brand);
+  --ww-display: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --ww-body: var(--font-figtree), var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --ww-mono: var(--font-mono), ui-monospace, "Courier New", monospace;
+
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  user-select: none;
+  background: var(--ww-bg);
+  color: var(--ww-ink);
+}
+
+/* Subtle top-left section mark matching Experience & Tech Stack */
+.ww-corner-head {
+  position: absolute;
+  top: clamp(1.5rem, 3.2vh, 2.5rem);
+  left: max(40px, calc((100% - 1440px) / 2));
+  z-index: 20;
+  pointer-events: none;
+}
+
+.ww-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  margin: 0 0 0.35rem;
+  font-family: var(--ww-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ww-muted);
+}
+
+.ww-sep,
+.ww-dot {
+  color: var(--ww-accent);
+}
+
+.ww-meta-dot {
+  opacity: 0.55;
+}
+
+.ww-heading {
+  margin: 0;
+  font-family: var(--ww-display);
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* 3D Stage — identical anchoring to reference/works-wheel.tsx */
+.ww-stage {
+  position: absolute;
+  inset: 0;
+  outline: none;
+}
+
+.ww-stage:focus-visible {
+  outline: 2px solid var(--ww-accent);
+  outline-offset: -4px;
+}
+
+.ww-wheel {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-style: preserve-3d;
+}
+
+.ww-card {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  position: absolute;
+  cursor: pointer;
+  backface-visibility: hidden;
+  outline: none;
+}
+
+.ww-card:focus-visible .ww-card-face {
+  outline: 2px solid var(--ww-accent);
+  outline-offset: 4px;
+}
+
+.ww-card-face {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: var(--muted);
+  border: 1px solid var(--border);
+  box-shadow: 0 18px 40px -18px rgb(23 20 18 / 0.24);
+}
+
+.dark .ww-card-face {
+  box-shadow: 0 22px 48px -16px rgb(0 0 0 / 0.68);
+}
+
+/* Hover pill identical in position & subtlety to reference/works-wheel.tsx */
+.ww-card-action {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--ww-bg) 84%, transparent);
+  border: 1px solid var(--border);
+  color: var(--ww-ink);
+  font-family: var(--ww-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.ww-card-action svg {
+  color: var(--ww-accent);
+}
+
+.ww-card:hover .ww-card-action,
+.ww-card:focus-visible .ww-card-action {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Ring Center Label — pure opacity fade matching reference */
+.ww-ring-label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  font-family: var(--ww-display);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+/* Minimal Left Active Project Info — anchored at top: 50%; left: 8% like reference */
+.ww-front-info {
+  position: absolute;
+  top: 50%;
+  left: 8%;
+  transform: translateY(-50%);
+  max-width: min(26vw, 340px);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.ww-front-meta {
+  margin: 0 0 0.45rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  font-family: var(--ww-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ww-muted);
+}
+
+.ww-front-title {
+  margin: 0;
+  font-family: var(--ww-display);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  color: var(--ww-ink);
+}
+
+.ww-front-tagline {
+  margin: 0.5rem 0 0;
+  font-family: var(--ww-body);
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--ww-muted);
+}
+
+/* Right Index — vertically centered along right edge */
+.ww-index {
+  position: absolute;
+  top: 50%;
+  right: max(32px, 3%);
+  transform: translateY(-50%);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: right;
+  line-height: 1.85;
+  color: var(--ww-muted);
+  z-index: 20;
+}
+
+.ww-index-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.45em;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  outline: none;
+  transition: color 0.2s ease;
+}
+
+.ww-index-btn:hover {
+  color: var(--ww-ink);
+}
+
+.ww-index-btn:focus-visible {
+  outline: 1px solid var(--ww-accent);
+  outline-offset: 2px;
+}
+
+.ww-index-btn-active {
+  color: var(--ww-ink);
+  font-weight: 600;
+}
+
+.ww-index-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ww-accent);
+  flex: none;
+}
