@@ -152,22 +152,6 @@
   grid-row: 2;
 }
 
-@media (max-width: 1023px) {
-  .ea-nav-actions .ea-cta {
-    gap: 0;
-    padding: 4px;
-  }
-
-  .ea-nav-actions .ea-cta-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-}
-
 .ea-nav-status {
   display: none;
 }
@@ -556,7 +540,7 @@
 }
 
 .ea-intro-description {
-  max-width: 280px;
+  max-width: 44ch;
   font-size: 15px;
   line-height: 1.55;
 }
@@ -766,7 +750,7 @@
 .ea-envelope {
   position: relative;
   display: block;
-  width: min(100%, 320px);
+  width: min(100%, 350px);
   aspect-ratio: 1.62;
   border-radius: 6px;
   background: var(--color-ea-env-body);
@@ -938,9 +922,13 @@
     --ea-portrait-w: calc(var(--ea-portrait-h) * 1696 / 1743);
     /* Shifted slightly left of geometric center so subject sits visually balanced */
     --ea-portrait-left: calc(50% - var(--ea-portrait-w) / 2 - 40 * var(--ea-u));
+    --ea-left-col: min(
+      312 * var(--ea-u),
+      max(240 * var(--ea-u), var(--ea-portrait-left) - 18 * var(--ea-u))
+    );
     --ea-right-col: min(
-      344 * var(--ea-u),
-      100cqw - var(--ea-portrait-left) - var(--ea-portrait-w) - 12px - 20 *
+      408 * var(--ea-u),
+      100cqw - var(--ea-portrait-left) - var(--ea-portrait-w) - 20 *
         var(--ea-u)
     );
     --ea-last-top: calc(var(--ea-top) + 236 * var(--ea-u));
@@ -1036,11 +1024,11 @@
 
   .ea-pad-inner {
     min-height: 0;
-    padding: calc(12 * var(--ea-u)) calc(8 * var(--ea-u)) 0;
+    padding: calc(12 * var(--ea-u)) 0 0;
   }
 
   .ea-letter-sheet {
-    padding: calc(18 * var(--ea-u)) calc(20 * var(--ea-u)) calc(14 * var(--ea-u));
+    padding: calc(20 * var(--ea-u)) calc(24 * var(--ea-u)) calc(16 * var(--ea-u));
     border-radius: 4px 4px 0 0;
   }
 
@@ -1063,17 +1051,17 @@
 
   .ea-letter-greeting {
     margin-top: calc(14 * var(--ea-u));
-    font-size: max(12.5px, 15 * var(--ea-u));
+    font-size: max(13px, 16 * var(--ea-u));
   }
 
   .ea-letter-field {
     min-height: 0;
-    font-size: max(11.5px, 14 * var(--ea-u));
+    font-size: max(12.5px, 15 * var(--ea-u));
     line-height: 1.55;
   }
 
   .ea-envelope {
-    width: min(100%, 275 * var(--ea-u));
+    width: min(100%, 315 * var(--ea-u));
   }
 
   .ea-portrait {
@@ -1089,30 +1077,30 @@
     z-index: 3;
     top: calc(var(--ea-last-top) + 24 * var(--ea-u));
     left: 0;
-    width: calc(264 * var(--ea-u));
+    width: var(--ea-left-col);
   }
 
   .ea-intro-roles {
     gap: 0.4em 0.55em;
-    font-size: max(10px, 11 * var(--ea-u));
+    font-size: max(10.5px, 12 * var(--ea-u));
     letter-spacing: 0.14em;
     margin-bottom: calc(12 * var(--ea-u));
   }
 
   .ea-intro-headline {
-    font-size: max(18px, 24 * var(--ea-u));
+    font-size: max(20px, 27 * var(--ea-u));
     line-height: 1.12;
     margin-bottom: calc(16 * var(--ea-u));
   }
 
   .ea-intro-rule {
-    width: calc(52 * var(--ea-u));
+    width: calc(60 * var(--ea-u));
     margin-bottom: calc(16 * var(--ea-u));
   }
 
   .ea-intro-description {
-    max-width: calc(246 * var(--ea-u));
-    font-size: max(13px, 14.5 * var(--ea-u));
+    max-width: 100%;
+    font-size: max(13.5px, 15.5 * var(--ea-u));
     line-height: 1.5;
     text-wrap: pretty;
   }
@@ -1125,7 +1113,7 @@
 
   .ea-action-link {
     min-height: 28px;
-    font-size: max(10.5px, 11.5 * var(--ea-u));
+    font-size: max(11px, 12.5 * var(--ea-u));
     letter-spacing: 0.07em;
   }
 
@@ -1139,7 +1127,7 @@
 
   .ea-book-frame {
     border-radius: calc(12 * var(--ea-u));
-    height: calc(178 * var(--ea-u));
+    height: calc(188 * var(--ea-u));
     aspect-ratio: auto;
   }
 
@@ -1149,17 +1137,17 @@
   }
 
   .ea-book-label {
-    font-size: max(11px, 13 * var(--ea-u));
+    font-size: max(11.5px, 13.5 * var(--ea-u));
   }
 
   .ea-book-topics {
-    font-size: max(10px, 11.5 * var(--ea-u));
+    font-size: max(10.5px, 12 * var(--ea-u));
   }
 
   .ea-socials {
     position: absolute;
     z-index: 3;
-    font-size: max(12.5px, 13 * var(--ea-u));
+    font-size: max(13px, 14 * var(--ea-u));
     top: max(
       var(--ea-last-top) + 24 * var(--ea-u) + max(315 * var(--ea-u), 295px),
       100% - 52 * var(--ea-u) - 36px

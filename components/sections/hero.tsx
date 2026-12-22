@@ -13,7 +13,7 @@ import {
 } from "react"
 import type { PointerEvent as ReactPointerEvent, SVGProps } from "react"
 import Image from "next/image"
-import { ArrowRightIcon, ArrowUpRightIcon, DownloadIcon } from "lucide-react"
+import { ArrowUpRightIcon, DownloadIcon } from "lucide-react"
 import {
   animate,
   AnimatePresence,
@@ -281,60 +281,6 @@ const COVER_ART: Record<DossierArt, typeof CoverQuiz> = {
   geo: CoverGeo,
   grid: CoverGrid,
   vision: CoverVision,
-}
-
-type InkButtonProps = {
-  label: string
-  icon?: "right" | "up-right"
-  href?: string
-  disabled?: boolean
-  onClick?: () => void
-  className?: string
-}
-
-function InkButton({
-  label,
-  icon = "right",
-  href,
-  disabled = false,
-  onClick,
-  className,
-}: InkButtonProps) {
-  const Arrow = icon === "up-right" ? ArrowUpRightIcon : ArrowRightIcon
-  const classes = cn(
-    "ea-cta",
-    icon === "up-right" && "ea-cta-diagonal",
-    className
-  )
-
-  const content = (
-    <>
-      <span className="ea-cta-label">{label}</span>
-      <span aria-hidden className="ea-cta-mark">
-        <Arrow className="ea-cta-arrow ea-cta-arrow-out" strokeWidth={2} />
-        <Arrow className="ea-cta-arrow ea-cta-arrow-in" strokeWidth={2} />
-      </span>
-    </>
-  )
-
-  if (href) {
-    return (
-      <a href={href} className={classes}>
-        {content}
-      </a>
-    )
-  }
-
-  return (
-    <button
-      type="button"
-      className={classes}
-      disabled={disabled}
-      onClick={onClick}
-    >
-      {content}
-    </button>
-  )
 }
 
 function measureKerning(element: HTMLElement, text: string) {
@@ -754,13 +700,14 @@ function NavLink({
 function HeroNavbar() {
   const reduceMotion = useReducedMotion()
   const started = useContext(IntroContext)
-  const { left, right, cta } = heroNav
+  const { left, right } = heroNav
 
   return (
     <header className="ea-wrap">
       <nav aria-label="Main" className="ea-nav">
         <a
           href={profile.brand.href}
+          aria-current="page"
           className="ea-nav-logo ea-font-display ea-text-accent overflow-y-clip leading-none font-black tracking-[-0.045em] uppercase"
         >
           <m.span
@@ -780,10 +727,6 @@ function HeroNavbar() {
           transition={reveal(reduceMotion, MOTION.delays.nav + 0.5, 0.8)}
         >
           <span aria-hidden className="ea-nav-status-dot" />
-          {profile.status.label}
-          <span aria-hidden className="ea-text-accent">
-            ·
-          </span>
           <span className="ea-text-ink">{profile.status.detail}</span>
         </m.p>
 
@@ -816,7 +759,6 @@ function HeroNavbar() {
           )}
         >
           <ThemeToggle />
-          <InkButton label={cta.label} href={cta.href} icon="up-right" />
         </m.div>
       </nav>
     </header>
@@ -1586,7 +1528,7 @@ function HeroSectionInner() {
   return (
     <section
       ref={sectionRef}
-      id="hero"
+      id="about"
       aria-label={profile.fullName}
       className={cn("ea-hero relative w-full", cursorActive && "ea-has-cursor")}
       onPointerMove={handlePointerMove}

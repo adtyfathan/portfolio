@@ -18,7 +18,6 @@
   background: var(--prj-bg);
   color: var(--prj-ink);
   font-family: var(--prj-body);
-  border-top: 1px solid var(--prj-line);
   transition:
     background-color 0.25s ease,
     color 0.25s ease;

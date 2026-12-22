@@ -21,7 +21,6 @@
   color: var(--pel-ink);
   font-family: var(--pel-body);
   padding: clamp(4rem, 7.5cqi, 6.75rem) var(--pel-gutter);
-  border-top: 1px solid var(--pel-line);
   box-sizing: border-box;
   isolation: isolate;
   -webkit-font-smoothing: antialiased;

@@ -49,11 +49,10 @@ export const profile = {
     last: "Fathan",
   },
   brand: {
-    name: "Aditya",
-    href: "#hero",
+    name: "About",
+    href: "#about",
   },
   status: {
-    label: "Available",
     detail: "Jakarta, ID",
   },
   role: "Fullstack Web Developer",
@@ -73,20 +72,15 @@ export const profile = {
 export const heroNav: {
   left: HeroNavItem[]
   right: HeroNavItem[]
-  cta: { label: string; href: string }
 } = {
   left: [
-    { label: "About", href: "#about" },
     { label: "Experience", href: "#experience" },
+    { label: "Stack", href: "#tech-stack" },
   ],
   right: [
-    { label: "Stack", href: "#tech-stack" },
     { label: "Projects", href: "#projects" },
+    { label: "Contact", href: "#contact" },
   ],
-  cta: {
-    label: "Contact",
-    href: "#contact",
-  },
 }
 
 export const heroIntro = {
@@ -209,3 +203,29 @@ export const heroSocials: HeroSocialLink[] = [
   },
   { label: "Email", href: `mailto:${profile.email}`, external: false },
 ]
+
+export const contactHeader = {
+  index: "05",
+  eyebrow: "Contact",
+  heading: "Get in Touch",
+} as const
+
+export const contactDetails = {
+  timezone: "WIB · UTC+7",
+  responseTime: "Usually replies within 24 hours",
+} as const
+
+export const footerData = {
+  nav: [
+    { label: "About", href: "#about" },
+    { label: "Experience", href: "#experience" },
+    { label: "Tech Stack", href: "#tech-stack" },
+    { label: "Projects", href: "#projects" },
+    { label: "Contact", href: "#contact" },
+  ],
+  socials: heroSocials,
+  backToTop: {
+    label: "Back to top",
+    href: "#about",
+  },
+} as const
