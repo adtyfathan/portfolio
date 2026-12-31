@@ -1406,7 +1406,11 @@ function FeaturedProjectDossier() {
 const DEPTH_SPRING = { stiffness: 50, damping: 18, mass: 0.9 }
 const SPOT_SPRING = { stiffness: 380, damping: 36, mass: 0.6 }
 
-function HeroSectionInner() {
+function HeroSectionInner({
+  sectionId = "about",
+}: {
+  sectionId?: string | null
+}) {
   const [opened, setOpened] = useState(false)
   const [spotReady, setSpotReady] = useState(false)
   const [onScreen, setOnScreen] = useState(true)
@@ -1528,7 +1532,7 @@ function HeroSectionInner() {
   return (
     <section
       ref={sectionRef}
-      id="about"
+      id={sectionId ?? undefined}
       aria-label={profile.fullName}
       className={cn("ea-hero relative w-full", cursorActive && "ea-has-cursor")}
       onPointerMove={handlePointerMove}
@@ -1653,10 +1657,14 @@ function HeroSectionInner() {
   )
 }
 
-export function Hero() {
+export function Hero({
+  sectionId = "about",
+}: {
+  sectionId?: string | null
+} = {}) {
   return (
     <LazyMotion features={domAnimation}>
-      <HeroSectionInner />
+      <HeroSectionInner sectionId={sectionId} />
     </LazyMotion>
   )
 }

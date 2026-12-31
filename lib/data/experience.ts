@@ -12,6 +12,8 @@ export interface ExperienceItem {
   location: string
   industry: string
   logo: string
+  /** Full-bleed architectural/workspace photograph for card media and stage crossfade */
+  backgroundImage: string
   link?: {
     label: string
     href: string
@@ -44,6 +46,7 @@ const rawExperiences: ExperienceItem[] = [
     location: "Purbalingga / Purwokerto, ID",
     industry: "Web Development & Operating Systems",
     logo: "/images/experience/lab.webp",
+    backgroundImage: "/images/experience/lab_bg.webp",
     summary: [
       "Guided 40+ Informatics undergraduates through hands-on Operating Systems and Web Programming practical sessions at Universitas Jenderal Soedirman.",
       "Led live debugging walkthroughs, interactive lab exercises, and structured code reviews — helping 95% of participating students achieve top final grades.",
@@ -69,6 +72,7 @@ const rawExperiences: ExperienceItem[] = [
     location: "Bogor, Indonesia",
     industry: "Geospatial & GovTech",
     logo: "/images/experience/big.webp",
+    backgroundImage: "/images/experience/big_bg.webp",
     link: {
       label: "SIGESIT Project",
       href: "#projects",
@@ -92,6 +96,7 @@ const rawExperiences: ExperienceItem[] = [
     location: "Remote · Purwokerto",
     industry: "EdTech / LMS",
     logo: "/images/experience/digiyok.webp",
+    backgroundImage: "/images/experience/digiyok_bg.webp",
     link: {
       label: "Digiyok LMS Project",
       href: "#projects",
@@ -121,6 +126,7 @@ const rawExperiences: ExperienceItem[] = [
     location: "Purwokerto, Indonesia",
     industry: "Student Organization",
     logo: "/images/experience/unsoed.webp",
+    backgroundImage: "/images/experience/unsoed_bg.webp",
     summary: [
       "Served as a staff member in the Science & Technology Division of Himpunan Mahasiswa Informatika (HMIF) Universitas Jenderal Soedirman.",
       "Contributed to technical workshops, student developer initiatives, and academic technology events across the Informatics department.",

@@ -1,0 +1,174 @@
+/* Scroll-driven radial tile transition bridging About (Hero) and Experience */
+
+.tile-bridge {
+  --tile-bg: var(--background);
+  --tile-label: var(--foreground);
+  --tile-accent: var(--brand);
+
+  position: relative;
+  width: 100%;
+}
+
+/* Hidden 100svh probe for stable viewport measurement immune to mobile toolbar jitter */
+.tile-bridge-svh-probe {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100svh;
+  pointer-events: none;
+  visibility: hidden;
+  z-index: -1;
+}
+
+/* Top document anchor so #about / Back to top always scrolls cleanly to y = 0 */
+.tile-bridge-anchor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+/* About (Hero) runway track */
+.tile-bridge-about-track {
+  position: relative;
+  z-index: 2;
+}
+
+.tile-bridge-about-sticky {
+  position: sticky;
+  top: var(--tile-about-top, 0px);
+  isolation: isolate;
+}
+
+/* Lock About fixed in place on viewports where Hero fits within 100svh */
+.tile-bridge-about-sticky.is-fixed {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+}
+
+.tile-bridge-spacer {
+  pointer-events: none;
+}
+
+/* Experience track: overlaps upward by 100svh so rect.top === 0 at transition midpoint */
+.tile-bridge-exp-track {
+  position: relative;
+  z-index: 1;
+  margin-top: calc(-1 * var(--tile-overlap-px, 0px));
+}
+
+.tile-bridge-exp-sticky {
+  position: relative;
+}
+
+.tile-bridge-exp-spacer {
+  display: none;
+  pointer-events: none;
+}
+
+/* Remove top edge fade on Experience when bridged by full-screen tile transition */
+.tile-bridge-exp-track .exp-edge-fade--top {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .tile-bridge-exp-sticky {
+    position: sticky;
+    top: 0;
+  }
+
+  .tile-bridge-exp-sticky .exp-stage {
+    min-height: 100svh;
+  }
+
+  .tile-bridge-exp-spacer {
+    display: block;
+  }
+}
+
+/* Full-viewport tile canvas & editorial transition label (below z-50 splash & dialogs) */
+.tile-bridge-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  visibility: hidden;
+  contain: strict;
+  display: grid;
+  place-items: center;
+}
+
+.tile-bridge-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tile-bridge-label {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  padding-inline: 1.5rem;
+  text-align: center;
+  opacity: 0;
+  will-change: transform, opacity;
+  user-select: none;
+}
+
+.tile-bridge-label-index {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  font-family: var(--font-mono), ui-monospace, "Courier New", monospace;
+  font-size: clamp(0.7rem, 1.1vw, 0.85rem);
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--tile-accent);
+}
+
+.tile-bridge-label-title {
+  margin: 0;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(2.5rem, 7vw, 6rem);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--tile-label);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile-bridge-about-sticky,
+  .tile-bridge-about-sticky.is-fixed,
+  .tile-bridge-exp-sticky {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+  }
+
+  .tile-bridge-spacer,
+  .tile-bridge-exp-spacer {
+    display: none;
+  }
+
+  .tile-bridge-exp-track {
+    margin-top: 0;
+  }
+
+  .tile-bridge-overlay {
+    display: none;
+  }
+}
