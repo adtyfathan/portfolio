@@ -13,8 +13,8 @@ export interface Project {
   tagline: string
   /** Concise 1-2 line summary shown on the wheel dossier and grid cards */
   summary: string
-  /** Extended case-study narrative shown in detail view */
-  overview: string
+  /** Detailed narrative description shown in the project detail modal */
+  description: string
   /** Concrete engineering highlights and outcomes */
   highlights: string[]
   category: ProjectCategory
@@ -40,13 +40,13 @@ export const projects: Project[] = [
     shortTitle: "Gana AI",
     tagline: "AI-Powered Social Media Marketing Automation Platform",
     summary:
-      "AI marketing automation platform for Instagram & TikTok generating full 1-month content plans, automated publishing, and real-time anti-gambling comment moderation.",
-    overview:
-      "Gana AI automates end-to-end social media marketing for businesses on Instagram and TikTok. Combining a Laravel and React web platform with Python AI pipelines, it generates complete 1-month content calendars tailored to each business profile, publishes directly to connected accounts, and guards comment sections against online gambling spam in real time.",
+      "AI social media automation platform for content planning, post generation, 1-month scheduled publishing, and real-time online gambling comment blocking.",
+    description:
+      "Built with Laravel, React, and Python, Gana AI is an AI-powered social media automation platform that streamlines content planning, post generation, and scheduled publishing up to one month in advance. It also includes an automated online-gambling guard that detects and blocks gambling-related spam comments across connected user social media accounts in real time.",
     highlights: [
-      "Built an AI content planner for Instagram and TikTok that generates full 1-month calendars (captions, images, videos, and posting schedules) based on business profiles with manual editing support.",
-      "Implemented automated scheduling and direct publishing integrated with user social media accounts to maintain consistent posting cadences.",
-      "Engineered real-time anti-online-gambling comment moderation that automatically detects and removes gambling-promotion comments immediately after posting.",
+      "Built an AI content planner and post generator that creates full 1-month publishing schedules tailored to each user's social media needs.",
+      "Implemented automated scheduling and direct publishing workflows to maintain consistent posting cadences across connected accounts.",
+      "Engineered a real-time online-gambling guard that automatically detects and blocks gambling-related spam comments on user social media accounts.",
     ],
     category: "AI / ML",
     year: "2026",
@@ -66,15 +66,15 @@ export const projects: Project[] = [
     slug: "signify",
     title: "Signify — Sign Language Learning Website",
     shortTitle: "Signify",
-    tagline: "Gamified BISINDO Sign Language Platform + CNN Vision",
+    tagline: "AI-Assisted Sign Language Learning & Gesture Quiz Platform",
     summary:
-      "Gamified sign language learning platform built with Laravel, React, and Python featuring a 98%-accuracy CNN model classifying 26 BISINDO hand signs in real time.",
-    overview:
-      "Signify makes Indonesian Sign Language (BISINDO) learning engaging and interactive by combining gamification mechanics with applied deep learning. Pairing a React frontend and Laravel backend with a Python CNN inference pipeline, learners practice all 26 hand signs with immediate real-time classification feedback.",
+      "Sign language learning platform built with Laravel, React, and Python featuring live AI gesture recognition, practice sessions, and camera-based quizzes.",
+    description:
+      "Built with Laravel, React, and Python, Signify is a sign language learning platform powered by an AI vision model that lets users learn by directly performing hand gestures. It features guided practice sessions and interactive camera-based quizzes where user gestures are evaluated in real time by AI.",
     highlights: [
-      "Developed a sign language learning platform using Laravel, React, and Python enhanced with gamification elements to boost learner engagement and retention.",
-      "Built and integrated a CNN-based machine learning model capable of detecting and classifying 26 BISINDO hand signs in real time with 98% classification accuracy.",
-      "Designed approachable, interactive lesson modules allowing beginners to practice hand gestures independently with instant visual feedback.",
+      "Developed an interactive sign language learning platform using Laravel, React, and Python integrated with a live AI gesture recognition model.",
+      "Built guided practice modules allowing learners to perform hand signs directly in front of their camera with real-time AI feedback.",
+      "Implemented interactive camera-based quizzes that automatically evaluate user hand gestures through AI classification.",
     ],
     category: "AI / ML",
     year: "2025",
@@ -88,20 +88,20 @@ export const projects: Project[] = [
     slug: "devquiz",
     title: "DevQuiz — Multiplayer Quiz Website",
     shortTitle: "DevQuiz",
-    tagline: "Multiplayer Quiz Arena for Developers",
+    tagline: "Solo & Multiplayer Programming Quiz Platform",
     summary:
-      "Real-time multiplayer coding quiz platform supporting 20+ concurrent players per room with live WebSocket sync and 10,000+ external API questions.",
-    overview:
-      "DevQuiz is a real-time multiplayer web platform built for programmers to create rooms, challenge friends, and compete on live leaderboards. Engineered with Laravel, Livewire, and WebSockets to keep question states, countdown timers, and scores synchronized across every connected client.",
+      "Programming quiz platform built with Laravel, Livewire, and QuizAPI offering 10,000+ questions across solo practice and up to 10-player live multiplayer rooms.",
+    description:
+      "Built with Laravel, Livewire, and external QuizAPI integration, DevQuiz is a programming learning platform designed to challenge developers with over 10,000 varied coding questions. Users can sharpen their skills through solo practice quizzes or compete in real-time multiplayer sessions supporting up to 10 concurrent players.",
     highlights: [
-      "Engineered interactive quiz flows and responsive live rooms using Laravel, Livewire, and Tailwind CSS.",
-      "Built real-time multiplayer rooms via WebSockets supporting 20+ concurrent participants simultaneously.",
-      "Integrated external quiz APIs to dynamically source and categorize 10,000+ programming questions.",
+      "Engineered interactive solo and live multiplayer quiz flows using Laravel, Livewire, and Tailwind CSS.",
+      "Built real-time multiplayer rooms supporting up to 10 concurrent users competing simultaneously.",
+      "Integrated the external QuizAPI to dynamically source and categorize over 10,000 programming questions.",
     ],
     category: "Fullstack",
     year: "2025",
     role: "Fullstack Web Developer",
-    technologies: ["Laravel", "Livewire", "Tailwind CSS", "WebSocket", "REST API"],
+    technologies: ["Laravel", "Livewire", "Tailwind CSS", "WebSocket", "QuizAPI"],
     image: "/images/projects/devquiz.webp",
     githubUrl: "https://github.com/adtyfathan/DevQuiz",
     featured: true,
@@ -110,15 +110,15 @@ export const projects: Project[] = [
     slug: "sigesit",
     title: "SIGESIT — Geospatial Data Purchasing System",
     shortTitle: "SIGESIT",
-    tagline: "Geospatial Data Purchasing & Survey Platform",
+    tagline: "Geospatial Data Purchasing & Visualization Platform",
     summary:
-      "Public geospatial dataset storefront developed at Badan Informasi Geospasial with verified Midtrans checkout and Chart.js satisfaction analytics.",
-    overview:
-      "Built during my Fullstack Web Developer internship at Badan Informasi Geospasial (BIG), SIGESIT digitalizes manual geospatial ordering workflows so researchers and institutions can browse, order, and pay for official datasets while giving administrators real-time public service survey analytics.",
+      "Geospatial data purchasing platform built with Laravel and Livewire featuring Midtrans checkout verification and interactive Chart.js data visualizations.",
+    description:
+      "Built with Laravel, Livewire, and Midtrans as the payment gateway, SIGESIT is a geospatial data purchasing platform that streamlines dataset browsing and online checkout with automated payment verification. It also provides interactive data visualizations powered by Chart.js to present service and survey insights clearly.",
     highlights: [
-      "Developed a modern, responsive geospatial dataset purchasing workflow using Laravel, Livewire, and Tailwind CSS.",
-      "Integrated Midtrans Payment Gateway for secure, automated, and verified online transactions without manual payment checks.",
-      "Created public satisfaction survey visualizations and reporting charts with Chart.js.",
+      "Developed a responsive geospatial dataset browsing and purchasing workflow using Laravel, Livewire, and Tailwind CSS.",
+      "Integrated Midtrans Payment Gateway for secure online checkout and automated transaction verification.",
+      "Built interactive data visualizations and reporting charts using Chart.js.",
     ],
     category: "Fullstack",
     year: "2025",
@@ -132,20 +132,20 @@ export const projects: Project[] = [
     slug: "digiyok-lms",
     title: "Digiyok LMS — Learning Management System",
     shortTitle: "Digiyok LMS",
-    tagline: "K–12 E-Learning Platform Backend",
+    tagline: "Partner School LMS for Students & Teachers",
     summary:
-      "Laravel backend CRUD modules and efficient Eloquent ORM workflows integrated into an active 200+ table relational SQL database for Sekolah Digiyok.",
-    overview:
-      "Engineered during my Backend Web Developer internship at Digiyok, this Learning Management System serves elementary through high-school students (SD, SMP, SMA) with structured course workflows built on top of a large-scale production relational database.",
+      "PHP-based Learning Management System for Digiyok partner schools unifying learning materials, practice questions, quizzes, and attendance across student and teacher roles.",
+    description:
+      "Built with PHP, Digiyok LMS is a Learning Management System designed for partner schools affiliated with Digiyok. The platform unifies learning materials, practice questions, quizzes, and attendance tracking within a single system tailored to two integrated user roles: students and teachers.",
     highlights: [
-      "Implemented structured CRUD operations in Laravel on a SQL database integrated cleanly with 200+ relational tables in a live production system.",
-      "Built efficient backend database query pipelines across complex relational models using Eloquent ORM.",
-      "Collaborated across the engineering team via Git workflows to ship LMS modules reliably on schedule.",
+      "Developed core LMS modules in PHP covering learning materials, practice questions, quizzes, and attendance tracking for partner schools.",
+      "Structured role-based workflows integrating two primary user types—students and teachers—within one unified platform.",
+      "Built and maintained reliable relational database operations across a live production schema spanning 200+ tables.",
     ],
     category: "Backend",
     year: "2025",
     role: "Backend Web Developer Intern",
-    technologies: ["Laravel", "MySQL", "Eloquent ORM", "SQL", "Git"],
+    technologies: ["PHP", "Laravel", "MySQL", "SQL", "Git"],
     image: "/images/projects/lms.webp",
     githubUrl: "https://github.com/adtyfathan/lms",
     featured: false,
@@ -154,20 +154,20 @@ export const projects: Project[] = [
     slug: "autoboost",
     title: "AutoBoost — Car Sales Platform",
     shortTitle: "AutoBoost",
-    tagline: "Sports Car Marketplace & Community",
+    tagline: "Interactive Sports Car Catalog & Marketplace",
     summary:
-      "Fullstack vehicle marketplace built with MongoDB, Express, and Node.js featuring JWT role-based access control, listings, likes, and comments.",
-    overview:
-      "AutoBoost connects sports car buyers and sellers in an interactive online marketplace. Designed with a clean MVC Node.js/Express backend, JWT authentication separating admin and buyer permissions, and dynamic social features to boost engagement.",
+      "Interactive sports car catalog and marketplace website built with React for browsing performance vehicles with dynamic UI interactions.",
+    description:
+      "Built with React, AutoBoost is an interactive sports car catalog and marketplace website for browsing and exploring performance vehicles. It delivers a responsive, engaging storefront experience with dynamic listing exploration and interactive UI features.",
     highlights: [
-      "Implemented JWT authentication on Express.js with role-based access control for admins and buyers.",
-      "Architected modular backend routes, controllers, and MongoDB models for safe listing and transaction flows.",
-      "Built dynamic user interactions including likes, comments, and profile customization.",
+      "Built a responsive sports car catalog and marketplace interface using React with reusable UI components.",
+      "Implemented interactive browsing, filtering, and vehicle detail views to make exploring listings fast and engaging.",
+      "Crafted smooth interactive UI behaviors focused on clean presentation of performance vehicle showcases.",
     ],
-    category: "Fullstack",
+    category: "Frontend",
     year: "2024",
-    role: "Fullstack Developer",
-    technologies: ["MongoDB", "Express.js", "Node.js", "JWT"],
+    role: "Frontend Developer",
+    technologies: ["React", "JavaScript", "HTML", "CSS"],
     image: "/images/projects/autoboost.webp",
     githubUrl: "https://github.com/adtyfathan/Auto-Boost",
     featured: false,
@@ -176,20 +176,20 @@ export const projects: Project[] = [
     slug: "digitscan",
     title: "DigitScan — Handwritten Digit Detector",
     shortTitle: "DigitScan",
-    tagline: "CNN-Powered Digit Classification Web App",
+    tagline: "Computer Vision Digit Recognition App",
     summary:
-      "Flask web application running a TensorFlow/Keras CNN model achieving 98% accuracy across drawing canvas, image upload, and live camera inputs.",
-    overview:
-      "DigitScan brings deep learning inference to the browser through a lightweight Flask web service. Users can draw digits on an interactive HTML5 canvas, upload handwritten photos, or capture from their device camera for instant classification.",
+      "Python computer vision application that predicts user-submitted digits across image uploads, live camera capture, and an interactive drawing canvas.",
+    description:
+      "Built with Python, DigitScan is a handwritten digit recognition application powered by computer vision to predict user-submitted digits accurately. Users can test and classify digits flexibly through three input modes: image uploads, live camera capture, and an interactive drawing canvas.",
     highlights: [
-      "Trained and tuned a Convolutional Neural Network (CNN) with TensorFlow & Keras reaching 98% accuracy.",
-      "Built a multi-input Flask web interface supporting freehand canvas drawing, file upload, and live camera.",
-      "Implemented image preprocessing pipelines to normalize stroke thickness, contrast, and centering before inference.",
+      "Built a Python computer vision model trained with TensorFlow & Keras to accurately predict handwritten digits.",
+      "Implemented multi-input digit recognition supporting image uploads, live camera capture, and an interactive drawing canvas.",
+      "Added image preprocessing pipelines to normalize stroke thickness, contrast, and centering before inference.",
     ],
     category: "AI / ML",
     year: "2024",
     role: "ML & Fullstack Developer",
-    technologies: ["Python", "Flask", "TensorFlow", "Keras", "CNN"],
+    technologies: ["Python", "Flask", "TensorFlow", "Keras", "Computer Vision"],
     image: "/images/projects/digitscan.webp",
     githubUrl: "https://github.com/adtyfathan/DigitScan",
     featured: false,
@@ -198,37 +198,37 @@ export const projects: Project[] = [
     slug: "nutralis",
     title: "Nutralis — Food Nutrition Detector",
     shortTitle: "Nutralis",
-    tagline: "Mobile Food Recognition & Nutrition Tracker",
+    tagline: "Barcode-Based Packaged Food Nutrition Analyzer",
     summary:
-      "Native Android application built with Kotlin, Firebase, and computer vision APIs to analyze meal nutrition and guide daily dietary decisions.",
-    overview:
-      "Nutralis helps users make informed dietary choices directly from their phone. Built natively in Kotlin with Firebase cloud sync and computer vision food detection APIs, the app scans meals and breaks down key nutritional insights.",
+      "Flutter mobile application that scans packaged food barcodes and fetches nutritional facts and analysis from the Open Food Facts API.",
+    description:
+      "Built with Flutter, Nutralis is a mobile application that helps users inspect nutritional facts and analyze packaged food products simply by scanning their barcodes. By combining an integrated barcode scanner with the Open Food Facts API, the app delivers instant, actionable nutrition insights for everyday dietary decisions.",
     highlights: [
-      "Built native Android screens and camera scan workflows in Kotlin for fast meal logging.",
-      "Integrated computer vision and nutrition APIs to identify food items and estimate macro breakdowns.",
-      "Connected Firebase for user authentication and persistent personal nutrition history.",
+      "Built a cross-platform mobile experience in Flutter focused on quick, frictionless packaged food lookup.",
+      "Integrated a real-time barcode scanner allowing users to identify packaged food products instantly.",
+      "Connected the Open Food Facts API to retrieve and present clear nutritional content and dietary analysis.",
     ],
     category: "Mobile",
     year: "2024",
-    role: "Android Developer",
-    technologies: ["Kotlin", "Firebase", "Computer Vision", "REST API"],
+    role: "Mobile Developer",
+    technologies: ["Flutter", "Dart", "Barcode Scanner", "Open Food Facts API"],
     image: "/images/projects/nutralis.webp",
     githubUrl: "https://github.com/adtyfathan/nutralis",
     featured: false,
   },
   {
     slug: "luna",
-    title: "LUNA — SME Networking Platform",
+    title: "LUNA — SME & Job Seeker Collaboration Portal",
     shortTitle: "LUNA",
-    tagline: "Business Collaboration Hub for SMEs",
+    tagline: "Centralized Collaboration Portal for SMEs & Job Seekers",
     summary:
-      "Fullstack networking web platform built with Laravel, Livewire, and MySQL connecting small and medium enterprises for partnerships and growth.",
-    overview:
-      "LUNA provides small and medium-sized enterprises with a dedicated space to showcase business profiles, discover compatible partners, and collaborate on joint initiatives through reactive Livewire interfaces backed by MySQL.",
+      "Centralized collaboration web portal built with Laravel and Livewire connecting SMEs (UMKM) and job seekers in one unified platform.",
+    description:
+      "Built with Laravel and Livewire, LUNA is a centralized collaboration portal designed to connect SMEs (UMKM) and job seekers. The platform simplifies discovery, outreach, and partnership workflows so small businesses and talent can collaborate effectively in one place.",
     highlights: [
-      "Built reactive business discovery and networking workflows using Laravel, Livewire, and Tailwind CSS.",
-      "Designed relational MySQL schemas to organize SME profiles, partnership requests, and community updates.",
-      "Delivered clean, mobile-friendly interfaces focused on clarity for non-technical business owners.",
+      "Built reactive collaboration and discovery workflows using Laravel, Livewire, and Tailwind CSS.",
+      "Created a centralized portal connecting SMEs (UMKM) and job seekers to streamline opportunities and partnerships.",
+      "Designed clean, accessible interfaces tailored for both small business owners and job applicants.",
     ],
     category: "Fullstack",
     year: "2024",
@@ -242,20 +242,20 @@ export const projects: Project[] = [
     slug: "piegen",
     title: "PieGen — Pie Chart Generator",
     shortTitle: "PieGen",
-    tagline: "Lightweight Browser Pie Chart Builder",
+    tagline: "Interactive Browser Pie Chart Generator",
     summary:
-      "Zero-dependency browser utility crafted with vanilla HTML, CSS, and JavaScript for generating customizable pie charts ready for presentations.",
-    overview:
-      "PieGen is a fast, distraction-free client-side visualization tool built purely with standard web technologies. Users enter data slices, customize colors and labels in real time, and produce clean charts for reports and slides.",
+      "Interactive JavaScript web app that dynamically generates customizable pie charts directly from user-input data.",
+    description:
+      "Built with JavaScript, PieGen is an interactive web tool that dynamically generates customizable pie charts from user-provided data. Users can enter labels and values directly in the browser to produce clean, ready-to-use visual charts without external dependencies.",
     highlights: [
-      "Implemented real-time chart rendering and dynamic slice calculations in vanilla JavaScript.",
-      "Built an intuitive, zero-setup interface for editing labels, values, and custom color palettes.",
-      "Kept the entire utility lightweight with zero runtime frameworks or external build overhead.",
+      "Implemented dynamic pie chart generation and real-time slice calculations in JavaScript.",
+      "Built an interactive input interface for entering custom labels, values, and color palettes.",
+      "Kept the utility lightweight and fast in the browser with zero external framework overhead.",
     ],
     category: "Frontend",
     year: "2023",
     role: "Frontend Developer",
-    technologies: ["HTML", "CSS", "JavaScript"],
+    technologies: ["JavaScript", "HTML", "CSS"],
     image: "/images/projects/pie.webp",
     githubUrl: "https://github.com/adtyfathan/Pie-Chart-Maker",
     featured: false,

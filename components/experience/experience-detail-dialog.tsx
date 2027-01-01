@@ -1,5 +1,6 @@
 "use client"
 
+import * as React from "react"
 import Image from "next/image"
 import { ArrowUpRight, Briefcase, Calendar, MapPin } from "lucide-react"
 
@@ -25,6 +26,14 @@ export function ExperienceDetailDialog({
   experience,
   onOpenChange,
 }: ExperienceDetailDialogProps) {
+  const contentRef = React.useRef<HTMLDivElement>(null)
+
+  React.useEffect(() => {
+    if (experience && contentRef.current) {
+      contentRef.current.scrollTop = 0
+    }
+  }, [experience])
+
   const handleLinkClick = (href: string) => {
     onOpenChange(false)
     if (href.startsWith("#")) {
@@ -39,9 +48,13 @@ export function ExperienceDetailDialog({
 
   return (
     <Dialog open={Boolean(experience)} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90svh] gap-5 overflow-y-auto p-6 sm:max-w-2xl">
+      <DialogContent
+        ref={contentRef}
+        initialFocus={contentRef}
+        className="block max-h-[90svh] overflow-y-auto p-6 sm:max-w-2xl"
+      >
         {experience && (
-          <>
+          <div className="flex flex-col gap-5">
             <DialogHeader className="gap-3 pr-8">
               <div className="flex items-center gap-3">
                 <div className="relative flex size-10 shrink-0 items-center justify-center">
@@ -114,7 +127,7 @@ export function ExperienceDetailDialog({
 
             <div className="space-y-2.5">
               <h4 className="font-mono text-[10px] font-medium tracking-[0.18em] text-muted-foreground uppercase">
-                Key Contributions
+                Description
               </h4>
               <ul className="space-y-2.5 font-body text-sm/relaxed text-foreground">
                 {experience.summary.map((paragraph, idx) => (
@@ -173,7 +186,7 @@ export function ExperienceDetailDialog({
                 </Button>
               )}
             </DialogFooter>
-          </>
+          </div>
         )}
       </DialogContent>
     </Dialog>

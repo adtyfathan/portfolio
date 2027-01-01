@@ -1,5 +1,6 @@
 "use client"
 
+import * as React from "react"
 import Image from "next/image"
 import { ExternalLink } from "lucide-react"
 
@@ -25,11 +26,23 @@ export function ProjectDetailDialog({
   project,
   onOpenChange,
 }: ProjectDetailDialogProps) {
+  const contentRef = React.useRef<HTMLDivElement>(null)
+
+  React.useEffect(() => {
+    if (project && contentRef.current) {
+      contentRef.current.scrollTop = 0
+    }
+  }, [project])
+
   return (
     <Dialog open={Boolean(project)} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90svh] gap-5 overflow-y-auto p-6 sm:max-w-2xl">
+      <DialogContent
+        ref={contentRef}
+        initialFocus={contentRef}
+        className="block max-h-[90svh] overflow-y-auto p-6 sm:max-w-2xl"
+      >
         {project && (
-          <>
+          <div className="flex flex-col gap-5">
             <DialogHeader className="gap-2 pr-8">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge
@@ -62,32 +75,30 @@ export function ProjectDetailDialog({
               />
             </div>
 
-            <div className="grid gap-5 sm:grid-cols-2">
-              <div className="space-y-2">
-                <h4 className="font-mono text-[10px] font-medium tracking-[0.18em] text-muted-foreground uppercase">
-                  Overview
-                </h4>
-                <p className="font-body text-sm/relaxed text-foreground">
-                  {project.overview}
-                </p>
-              </div>
+            <div className="space-y-2">
+              <h4 className="font-mono text-[10px] font-medium tracking-[0.18em] text-muted-foreground uppercase">
+                Description
+              </h4>
+              <p className="font-body text-sm/relaxed text-foreground">
+                {project.description}
+              </p>
+            </div>
 
-              <div className="space-y-2">
-                <h4 className="font-mono text-[10px] font-medium tracking-[0.18em] text-muted-foreground uppercase">
-                  Technical Highlights
-                </h4>
-                <ul className="space-y-2 font-body text-sm/relaxed text-foreground">
-                  {project.highlights.map((point) => (
-                    <li key={point} className="flex items-start gap-2.5">
-                      <span
-                        className="mt-2 size-1.5 shrink-0 rounded-full bg-brand"
-                        aria-hidden="true"
-                      />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+            <div className="space-y-2.5">
+              <h4 className="font-mono text-[10px] font-medium tracking-[0.18em] text-muted-foreground uppercase">
+                Technical Highlights
+              </h4>
+              <ul className="space-y-2.5 font-body text-sm/relaxed text-foreground">
+                {project.highlights.map((point) => (
+                  <li key={point} className="flex items-start gap-2.5">
+                    <span
+                      className="mt-2 size-1.5 shrink-0 rounded-full bg-brand"
+                      aria-hidden="true"
+                    />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
 
             <Separator />
@@ -150,7 +161,7 @@ export function ProjectDetailDialog({
                 View Source
               </Button>
             </DialogFooter>
-          </>
+          </div>
         )}
       </DialogContent>
     </Dialog>
