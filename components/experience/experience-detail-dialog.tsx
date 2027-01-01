@@ -44,7 +44,7 @@ export function ExperienceDetailDialog({
           <>
             <DialogHeader className="gap-3 pr-8">
               <div className="flex items-center gap-3">
-                <div className="relative flex size-11 shrink-0 items-center justify-center overflow-hidden border border-border bg-card p-1.5">
+                <div className="relative flex size-10 shrink-0 items-center justify-center">
                   <Image
                     src={experience.logo}
                     alt={`${experience.company} logo`}

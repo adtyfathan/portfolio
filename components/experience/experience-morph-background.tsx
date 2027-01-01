@@ -15,6 +15,8 @@ export interface ExperienceMorphBackgroundProps {
   edge?: number
   /** Opposite-direction parallax drift during dissolve. */
   drift?: number
+  /** Dissolve & drift axis (vertical = up/down, horizontal = left/right). */
+  axis?: "vertical" | "horizontal"
 }
 
 const clampIndex = (i: number, n: number): number => {
@@ -48,6 +50,7 @@ uniform float u_fromAspect;
 uniform float u_toAspect;
 uniform float u_scale;
 uniform float u_direction;
+uniform vec2 u_axis;
 uniform float u_edge;
 uniform float u_drift;
 
@@ -112,8 +115,9 @@ vec2 coverUV(vec2 uv, float imgAspect) {
 
 void main() {
   float adjusted = u_progress * (1.0 + 2.0 * u_edge) - u_edge;
+  vec2 dirVec = u_axis * u_direction;
 
-  float noise = fbm(v_uv * u_scale + vec2(0.0, u_progress * u_direction)) * 0.5 + 0.5;
+  float noise = fbm(v_uv * u_scale + dirVec * u_progress) * 0.5 + 0.5;
   noise = smoothstep(
     0.0,
     2.0,
@@ -123,11 +127,11 @@ void main() {
   float mixFactor = 1.0 - smoothstep(adjusted - u_edge, adjusted + u_edge, noise);
 
   vec2 fromUV = coverUV(
-    v_uv + vec2(0.0, noise * u_progress * u_drift * u_direction),
+    v_uv + dirVec * (noise * u_progress * u_drift),
     u_fromAspect
   );
   vec2 toUV = coverUV(
-    v_uv + vec2(0.0, noise * (1.0 - u_progress) * -0.5 * u_drift * u_direction),
+    v_uv + dirVec * (noise * (1.0 - u_progress) * -0.5 * u_drift),
     u_toAspect
   );
 
@@ -184,6 +188,7 @@ export function ExperienceMorphBackground({
   noiseScale = 3.5,
   edge = 0.15,
   drift = 0.5,
+  axis = "vertical",
 }: ExperienceMorphBackgroundProps) {
   const clampedActive = clampIndex(activeIndex, images.length)
 
@@ -197,14 +202,15 @@ export function ExperienceMorphBackground({
     noiseScale,
     edge,
     drift,
+    axis,
     reducedMotion,
   })
   const activeIndexRef = React.useRef(clampedActive)
   const transitionRef = React.useRef<((nextIndex: number) => void) | null>(null)
 
   React.useLayoutEffect(() => {
-    tuningRef.current = { duration, noiseScale, edge, drift, reducedMotion }
-  }, [duration, noiseScale, edge, drift, reducedMotion])
+    tuningRef.current = { duration, noiseScale, edge, drift, axis, reducedMotion }
+  }, [duration, noiseScale, edge, drift, axis, reducedMotion])
 
   React.useLayoutEffect(() => {
     activeIndexRef.current = clampedActive
@@ -290,6 +296,11 @@ export function ExperienceMorphBackground({
       gl.uniform1f(uniforms.toAspect, aspects[to] ?? 1)
       gl.uniform1f(uniforms.scale, t.noiseScale)
       gl.uniform1f(uniforms.direction, direction)
+      gl.uniform2f(
+        uniforms.axis,
+        t.axis === "horizontal" ? 1 : 0,
+        t.axis === "horizontal" ? 0 : 1
+      )
       gl.uniform1f(uniforms.edge, Math.max(t.edge, 0.001))
       gl.uniform1f(uniforms.drift, t.drift)
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
@@ -398,6 +409,7 @@ export function ExperienceMorphBackground({
           "toAspect",
           "scale",
           "direction",
+          "axis",
           "edge",
           "drift",
         ]) {

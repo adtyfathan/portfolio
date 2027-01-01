@@ -15,13 +15,47 @@ import "./experience.css"
 
 const BACKGROUND_IMAGES = experiences.map((item) => item.backgroundImage)
 
-const SCRUB_EASE = 0.14
-const DRAG_FRICTION = 0.92
-const DRAG_CLICK_THRESHOLD = 6
+const SEGMENT_VH = 0.85
+const HYSTERESIS = 0.015
+const PROGRESS_DAMPING = 10
+const SETTLE_EPSILON = 0.0004
 const VISIBLE_TAG_LIMIT = 2
+
+type SlideState = "before" | "active" | "after"
 
 const clamp = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, value))
+
+const pad = (value: number) => String(value).padStart(2, "0")
+
+function getSlideState(index: number, activeIndex: number): SlideState {
+  if (index < activeIndex) return "before"
+  if (index > activeIndex) return "after"
+  return "active"
+}
+
+function resolveStepIndex(
+  progress: number,
+  currentIndex: number,
+  count: number
+): number {
+  if (count <= 1) return 0
+  const clamped = clamp(progress, 0, 1)
+  const rawIndex = Math.min(count - 1, Math.floor(clamped * count))
+  if (rawIndex === currentIndex) return currentIndex
+
+  if (rawIndex === currentIndex + 1) {
+    const boundary = (currentIndex + 1) / count
+    return clamped >= boundary + HYSTERESIS ? rawIndex : currentIndex
+  }
+
+  if (rawIndex === currentIndex - 1) {
+    const boundary = currentIndex / count
+    return clamped <= boundary - HYSTERESIS ? rawIndex : currentIndex
+  }
+
+  return rawIndex
+}
 
 function useMediaQuery(query: string, serverSnapshot = false): boolean {
   const subscribe = React.useCallback(
@@ -40,91 +74,56 @@ function useMediaQuery(query: string, serverSnapshot = false): boolean {
   )
 }
 
-interface ExperienceCardProps {
-  experience: ExperienceItem
-  cardRef: (node: HTMLButtonElement | null) => void
-  wasDraggedRef: React.RefObject<boolean>
-  onSelect: (experience: ExperienceItem) => void
-}
-
-function ExperienceCard({
-  experience,
-  cardRef,
-  wasDraggedRef,
-  onSelect,
-}: ExperienceCardProps) {
+function ExperienceCardInfo({ experience }: { experience: ExperienceItem }) {
   const visibleTags = experience.technologies.slice(0, VISIBLE_TAG_LIMIT)
   const extraTags = experience.technologies.length - visibleTags.length
 
   return (
-    <button
-      ref={cardRef}
-      type="button"
-      className="exp-card"
-      aria-label={`View details for ${experience.role} at ${experience.company}`}
-      onClick={() => {
-        if (wasDraggedRef.current) return
-        onSelect(experience)
-      }}
-    >
-      <span className="exp-card-image">
-        <Image
-          src={experience.backgroundImage}
-          alt={experience.company}
-          fill
-          sizes="(min-width: 1025px) 24vw, (min-width: 768px) 38vw, 72vw"
-          className="exp-card-photo"
-          draggable={false}
-        />
-      </span>
-
-      <span className="exp-card-content">
-        <span className="exp-card-top">
-          <span className="exp-card-header">
-            <span className="exp-card-logo" aria-hidden="true">
-              <Image
-                src={experience.logo}
-                alt=""
-                width={36}
-                height={36}
-                draggable={false}
-              />
-            </span>
-            <span className="exp-card-heading-group">
-              <span className="exp-card-title">{experience.wordmark}</span>
-              <span className="exp-card-role">{experience.role}</span>
-            </span>
+    <>
+      <span className="exp-card-top">
+        <span className="exp-card-header">
+          <span className="exp-card-logo" aria-hidden="true">
+            <Image
+              src={experience.logo}
+              alt=""
+              width={36}
+              height={36}
+              draggable={false}
+            />
           </span>
-        </span>
-
-        <span className="exp-card-bottom">
-          <span className="exp-card-scope">{experience.industry}</span>
-          <span className="exp-card-meta-row">
-            <span>{experience.location}</span>
-            <span aria-hidden="true">·</span>
-            <span>{experience.duration}</span>
-          </span>
-
-          <span className="exp-card-footer-bar">
-            <span className="exp-card-tags" aria-label="Key technologies">
-              {visibleTags.map((tech) => (
-                <span key={tech} className="exp-card-tag">
-                  {tech}
-                </span>
-              ))}
-              {extraTags > 0 ? (
-                <span className="exp-card-tag">+{extraTags}</span>
-              ) : null}
-            </span>
-
-            <span className="exp-card-cta">
-              <span>{experience.link ? "Details" : "Inspect"}</span>
-              <ArrowUpRight className="size-3.5" aria-hidden="true" />
-            </span>
+          <span className="exp-card-heading-group">
+            <span className="exp-card-title">{experience.wordmark}</span>
+            <span className="exp-card-scope">{experience.industry}</span>
           </span>
         </span>
       </span>
-    </button>
+
+      <span className="exp-card-bottom">
+        <span className="exp-card-meta-row">
+          <span>{experience.location}</span>
+          <span aria-hidden="true">·</span>
+          <span>{experience.duration}</span>
+        </span>
+
+        <span className="exp-card-footer-bar">
+          <span className="exp-card-tags" aria-label="Key technologies">
+            {visibleTags.map((tech) => (
+              <span key={tech} className="exp-card-tag">
+                {tech}
+              </span>
+            ))}
+            {extraTags > 0 ? (
+              <span className="exp-card-tag">+{extraTags}</span>
+            ) : null}
+          </span>
+
+          <span className="exp-card-cta">
+            <span>{experience.link ? "Details" : "Inspect"}</span>
+            <ArrowUpRight className="size-3.5" aria-hidden="true" />
+          </span>
+        </span>
+      </span>
+    </>
   )
 }
 
@@ -133,10 +132,10 @@ export function Experience({ className }: { className?: string }) {
   const headingId = `${uid}-heading`
 
   const rootRef = React.useRef<HTMLElement>(null)
+  const svhProbeRef = React.useRef<HTMLDivElement>(null)
   const bgContainerRef = React.useRef<HTMLDivElement>(null)
-  const listRef = React.useRef<HTMLDivElement>(null)
-  const trackRef = React.useRef<HTMLDivElement>(null)
-  const cardRefs = React.useRef<(HTMLButtonElement | null)[]>([])
+  const progressBarRef = React.useRef<HTMLDivElement>(null)
+  const mobileItemRefs = React.useRef<(HTMLElement | null)[]>([])
 
   const isDesktop = useMediaQuery("(min-width: 1025px)", true)
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)", false)
@@ -148,293 +147,206 @@ export function Experience({ className }: { className?: string }) {
   }, [leadInPx])
 
   const [runwayScrollPx, setRunwayScrollPx] = React.useState(0)
-  const [activeBgIndex, setActiveBgIndex] = React.useState(0)
-  const [isDragging, setIsDragging] = React.useState(false)
+  const [activeIndex, setActiveIndex] = React.useState(0)
   const [selectedExperience, setSelectedExperience] =
     React.useState<ExperienceItem | null>(null)
 
-  const activeBgIndexRef = React.useRef(0)
-  const scrollDistanceRef = React.useRef(0)
-  const currentXRef = React.useRef(0)
-  const dragXRef = React.useRef(0)
-  const dragVelocityRef = React.useRef(0)
-  const dragPointerRef = React.useRef({
-    active: false,
-    pointerId: -1,
-    startX: 0,
-    lastX: 0,
-    lastTime: 0,
-    moved: false,
-  })
-  const wasDraggedRef = React.useRef(false)
+  const runwayScrollRef = React.useRef(0)
+  const activeIndexRef = React.useRef(0)
+  const currentProgressRef = React.useRef(0)
 
-  // 1. Keep --exp-vw aligned to actual clientWidth (excluding scrollbar)
-  React.useEffect(() => {
-    const syncVw = () => {
-      const clientWidth =
-        document.documentElement.clientWidth || window.innerWidth
-      if (rootRef.current) {
-        rootRef.current.style.setProperty("--exp-vw", `${clientWidth}px`)
-      }
-    }
-
-    syncVw()
-    window.addEventListener("resize", syncVw, { passive: true })
-    return () => window.removeEventListener("resize", syncVw)
-  }, [])
-
-  // 2. Measure desktop horizontal runway travel distance
+  // 1. Measure desktop vertical scroll runway (N equal dwell segments)
   React.useLayoutEffect(() => {
     if (!isDesktop) {
-      scrollDistanceRef.current = 0
+      runwayScrollRef.current = 0
       return
     }
 
-    const track = trackRef.current
-    if (!track) return
-
     const measure = () => {
-      const vw = document.documentElement.clientWidth || window.innerWidth
-      const distance = Math.max(0, Math.round(track.offsetWidth - vw))
-      scrollDistanceRef.current = distance
+      const svh = svhProbeRef.current?.offsetHeight || window.innerHeight
+      const distance = Math.max(
+        1,
+        Math.round(svh * SEGMENT_VH * experiences.length)
+      )
+      runwayScrollRef.current = distance
       setRunwayScrollPx((prev) => (prev === distance ? prev : distance))
     }
 
     measure()
-    const ro = new ResizeObserver(measure)
-    ro.observe(track)
     window.addEventListener("resize", measure, { passive: true })
-
-    return () => {
-      ro.disconnect()
-      window.removeEventListener("resize", measure)
-    }
+    return () => window.removeEventListener("resize", measure)
   }, [isDesktop])
 
-  // 3. Desktop rAF choreography: track scrub, morph background index,
-  //    and entry/exit vertical parallax
+  // 2. Desktop on-demand rAF scroll choreography: Dwell & Smooth Switch + parallax
   React.useEffect(() => {
     if (!isDesktop) {
       if (bgContainerRef.current) bgContainerRef.current.style.transform = ""
       return
     }
 
-    let frame = 0
+    let frameId = 0
+    let lastTime = 0
 
-    const tick = () => {
-      frame = requestAnimationFrame(tick)
-
+    const readScroll = () => {
       const root = rootRef.current
-      const track = trackRef.current
-      if (!root || !track) return
-
+      if (!root) return { rect: null, progress: 0 }
       const rect = root.getBoundingClientRect()
-      const vw = document.documentElement.clientWidth || window.innerWidth
-      const vh = window.innerHeight
-      const maxScroll = scrollDistanceRef.current
+      const maxScroll = runwayScrollRef.current
+      const rawScroll = -rect.top - leadInRef.current
+      const progress = maxScroll > 0 ? clamp(rawScroll / maxScroll, 0, 1) : 0
+      return { rect, progress }
+    }
 
-      const targetX = clamp(-rect.top - leadInRef.current, 0, maxScroll)
-      const diff = targetX - currentXRef.current
-      if (reducedMotion || Math.abs(diff) < 0.08) {
-        currentXRef.current = targetX
-      } else {
-        currentXRef.current += diff * SCRUB_EASE
+    const applyVisuals = (
+      progress: number,
+      rect: DOMRect | null,
+      immediate: boolean
+    ) => {
+      if (immediate) {
+        currentProgressRef.current = progress
       }
 
-      const currentX = currentXRef.current
-      track.style.transform = `translate3d(${-currentX}px, 0, 0)`
-
-      // Trigger full-bleed morph background transition as each card crosses 55% vw
-      const triggerX = vw * 0.55
-      let nextActive = 0
-      for (let i = 0; i < experiences.length; i++) {
-        const card = cardRefs.current[i]
-        if (!card) continue
-        if (card.offsetLeft - currentX <= triggerX) {
-          nextActive = i
-        }
-      }
-      if (nextActive !== activeBgIndexRef.current) {
-        activeBgIndexRef.current = nextActive
-        setActiveBgIndex(nextActive)
+      const progressEl = progressBarRef.current
+      if (progressEl) {
+        progressEl.style.setProperty(
+          "--exp-progress",
+          currentProgressRef.current.toFixed(4)
+        )
       }
 
-      // Vertical parallax on background wrapper (entry & exit)
-      if (!reducedMotion) {
+      const bgEl = bgContainerRef.current
+      if (!bgEl) return
+      if (!reducedMotion && rect) {
+        const vh = window.innerHeight
         const entryProgress = clamp((vh - rect.top) / Math.max(vh, 1), 0, 1)
         const exitProgress = clamp((vh - rect.bottom) / Math.max(vh, 1), 0, 1)
         const parallaxY = (entryProgress - 1) * 50 + exitProgress * 50
-        if (bgContainerRef.current) {
-          bgContainerRef.current.style.transform = `translate3d(0, ${parallaxY}%, 0)`
-        }
-      } else if (bgContainerRef.current) {
-        bgContainerRef.current.style.transform = ""
-      }
-    }
-
-    frame = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(frame)
-  }, [isDesktop, reducedMotion])
-
-  // 4. Mobile / Tablet (<= 1024px): inertia horizontal pointer drag + morph bg sync
-  React.useEffect(() => {
-    if (isDesktop) return
-
-    const getMinX = () => {
-      const el = trackRef.current
-      if (!el) return 0
-      const vw = document.documentElement.clientWidth || window.innerWidth
-      return Math.min(0, vw - el.scrollWidth)
-    }
-
-    const syncMobileBg = (dragX: number, minX: number) => {
-      const vw = document.documentElement.clientWidth || window.innerWidth
-      const progress = minX < 0 ? clamp(dragX / minX, 0, 1) : 0
-      const focusX = vw * (0.2 + progress * 0.6)
-      let closestIndex = 0
-      let closestDist = Infinity
-
-      for (let i = 0; i < experiences.length; i++) {
-        const card = cardRefs.current[i]
-        if (!card) continue
-        const cardCenter = card.offsetLeft + card.offsetWidth * 0.5 + dragX
-        const dist = Math.abs(cardCenter - focusX)
-        if (dist < closestDist) {
-          closestDist = dist
-          closestIndex = i
-        }
-      }
-
-      if (closestIndex !== activeBgIndexRef.current) {
-        activeBgIndexRef.current = closestIndex
-        setActiveBgIndex(closestIndex)
-      }
-    }
-
-    const track = trackRef.current
-    if (track) {
-      dragXRef.current = 0
-      dragVelocityRef.current = 0
-      track.style.transform = "translate3d(0px, 0, 0)"
-      syncMobileBg(0, getMinX())
-    }
-
-    let inertiaFrame = 0
-    const stepInertia = () => {
-      const el = trackRef.current
-      if (!el || dragPointerRef.current.active) {
-        inertiaFrame = 0
-        return
-      }
-
-      if (Math.abs(dragVelocityRef.current) < 0.25) {
-        dragVelocityRef.current = 0
-        inertiaFrame = 0
-        return
-      }
-
-      const minX = getMinX()
-      const next = clamp(dragXRef.current + dragVelocityRef.current, minX, 0)
-      if (next === minX || next === 0) {
-        dragVelocityRef.current = 0
+        bgEl.style.transform = `translate3d(0, ${parallaxY.toFixed(2)}%, 0)`
       } else {
-        dragVelocityRef.current *= DRAG_FRICTION
+        bgEl.style.transform = ""
       }
-      dragXRef.current = next
-      el.style.transform = `translate3d(${next}px, 0, 0)`
-      syncMobileBg(next, minX)
-      inertiaFrame = requestAnimationFrame(stepInertia)
     }
 
-    const list = listRef.current
-    const onPointerDown = (event: PointerEvent) => {
-      if (event.button !== 0 && event.pointerType === "mouse") return
-      cancelAnimationFrame(inertiaFrame)
-      inertiaFrame = 0
-      dragVelocityRef.current = 0
-      wasDraggedRef.current = false
-      dragPointerRef.current = {
-        active: true,
-        pointerId: event.pointerId,
-        startX: event.clientX,
-        lastX: event.clientX,
-        lastTime: performance.now(),
-        moved: false,
-      }
-      list?.setPointerCapture?.(event.pointerId)
-      setIsDragging(true)
-    }
+    const step = (now: number) => {
+      const dt = lastTime ? Math.min((now - lastTime) / 1000, 0.05) : 1 / 60
+      lastTime = now
 
-    const onPointerMove = (event: PointerEvent) => {
-      const st = dragPointerRef.current
-      if (!st.active || st.pointerId !== event.pointerId) return
-      const dx = event.clientX - st.lastX
-      const now = performance.now()
-      const dt = Math.max(now - st.lastTime, 1)
+      const { rect, progress: targetProgress } = readScroll()
 
-      if (
-        !st.moved &&
-        Math.abs(event.clientX - st.startX) > DRAG_CLICK_THRESHOLD
-      ) {
-        st.moved = true
-        wasDraggedRef.current = true
+      const nextIndex = resolveStepIndex(
+        targetProgress,
+        activeIndexRef.current,
+        experiences.length
+      )
+      if (nextIndex !== activeIndexRef.current) {
+        activeIndexRef.current = nextIndex
+        setActiveIndex(nextIndex)
       }
 
-      const minX = getMinX()
-      dragXRef.current = clamp(dragXRef.current + dx, minX, 0)
-      dragVelocityRef.current = (dx / dt) * 16.67
-      st.lastX = event.clientX
-      st.lastTime = now
-
-      if (trackRef.current) {
-        trackRef.current.style.transform = `translate3d(${dragXRef.current}px, 0, 0)`
+      const diff = targetProgress - currentProgressRef.current
+      if (reducedMotion || Math.abs(diff) < SETTLE_EPSILON) {
+        currentProgressRef.current = targetProgress
+      } else {
+        const alpha = 1 - Math.exp(-PROGRESS_DAMPING * dt)
+        currentProgressRef.current += diff * alpha
       }
-      syncMobileBg(dragXRef.current, minX)
-    }
 
-    const endDrag = (event: PointerEvent) => {
-      const st = dragPointerRef.current
-      if (!st.active || st.pointerId !== event.pointerId) return
-      st.active = false
-      list?.releasePointerCapture?.(event.pointerId)
-      setIsDragging(false)
+      applyVisuals(targetProgress, rect, false)
 
-      if (!reducedMotion && Math.abs(dragVelocityRef.current) >= 0.25) {
-        inertiaFrame = requestAnimationFrame(stepInertia)
+      if (Math.abs(targetProgress - currentProgressRef.current) >= SETTLE_EPSILON) {
+        frameId = requestAnimationFrame(step)
+      } else {
+        frameId = 0
+        lastTime = 0
       }
-      window.setTimeout(() => {
-        wasDraggedRef.current = false
-      }, 0)
     }
 
-    const onResize = () => {
-      const minX = getMinX()
-      dragXRef.current = clamp(dragXRef.current, minX, 0)
-      if (trackRef.current) {
-        trackRef.current.style.transform = `translate3d(${dragXRef.current}px, 0, 0)`
+    const wake = () => {
+      if (frameId === 0) {
+        lastTime = 0
+        frameId = requestAnimationFrame(step)
       }
-      syncMobileBg(dragXRef.current, minX)
     }
 
-    if (list) {
-      list.addEventListener("pointerdown", onPointerDown)
-      list.addEventListener("pointermove", onPointerMove)
-      list.addEventListener("pointerup", endDrag)
-      list.addEventListener("pointercancel", endDrag)
+    // Sync initial state immediately (handles reload mid-scroll or #experience jump)
+    const initial = readScroll()
+    const initialIndex = resolveStepIndex(
+      initial.progress,
+      activeIndexRef.current,
+      experiences.length
+    )
+    if (initialIndex !== activeIndexRef.current) {
+      activeIndexRef.current = initialIndex
+      setActiveIndex(initialIndex)
     }
-    window.addEventListener("resize", onResize, { passive: true })
+    applyVisuals(initial.progress, initial.rect, true)
+
+    window.addEventListener("scroll", wake, { passive: true })
+    window.addEventListener("resize", wake, { passive: true })
 
     return () => {
-      cancelAnimationFrame(inertiaFrame)
-      if (list) {
-        list.removeEventListener("pointerdown", onPointerDown)
-        list.removeEventListener("pointermove", onPointerMove)
-        list.removeEventListener("pointerup", endDrag)
-        list.removeEventListener("pointercancel", endDrag)
-      }
-      window.removeEventListener("resize", onResize)
+      cancelAnimationFrame(frameId)
+      window.removeEventListener("scroll", wake)
+      window.removeEventListener("resize", wake)
     }
-  }, [isDesktop, reducedMotion])
+  }, [isDesktop, reducedMotion, runwayScrollPx])
+
+  // 3. Mobile / Tablet (<= 1024px): sync full-bleed morph background with visible card
+  React.useEffect(() => {
+    if (isDesktop) return
+    if (typeof IntersectionObserver === "undefined") return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue
+          const indexAttr = (entry.target as HTMLElement).dataset.expIndex
+          const idx = indexAttr ? Number(indexAttr) : -1
+          if (idx >= 0 && idx < experiences.length && idx !== activeIndexRef.current) {
+            activeIndexRef.current = idx
+            setActiveIndex(idx)
+          }
+        }
+      },
+      {
+        rootMargin: "-35% 0px -35% 0px",
+        threshold: 0.01,
+      }
+    )
+
+    for (const node of mobileItemRefs.current) {
+      if (node) observer.observe(node)
+    }
+
+    return () => observer.disconnect()
+  }, [isDesktop])
+
+  const handleStepSelect = React.useCallback(
+    (index: number) => {
+      const root = rootRef.current
+      const maxScroll = runwayScrollRef.current
+      if (!isDesktop || !root || maxScroll <= 0) {
+        activeIndexRef.current = index
+        setActiveIndex(index)
+        return
+      }
+
+      const count = experiences.length
+      const targetP = index === 0 ? 0.02 : (index + 0.35) / count
+      const sectionTop = window.scrollY + root.getBoundingClientRect().top
+      const targetY = Math.round(
+        sectionTop + leadInRef.current + targetP * maxScroll
+      )
+
+      window.scrollTo({
+        top: targetY,
+        behavior: reducedMotion ? "auto" : "smooth",
+      })
+    },
+    [isDesktop, reducedMotion]
+  )
+
+  const activeExperience = experiences[activeIndex] ?? experiences[0]
 
   const rootStyle: React.CSSProperties = {
     height:
@@ -450,20 +362,26 @@ export function Experience({ className }: { className?: string }) {
       className={cn("exp-root", className)}
       style={rootStyle}
     >
+      <div ref={svhProbeRef} className="exp-svh-probe" aria-hidden="true" />
+      <h2 id={headingId} className="sr-only">
+        {experienceHeader.heading}
+      </h2>
       <div
         id="experience"
         className="exp-anchor"
         style={{ top: leadInPx }}
         aria-hidden="true"
       />
+
       <div className="exp-stage">
         {/* Layer 0: Full-bleed WebGL morphing background */}
         <div ref={bgContainerRef} className="exp-bg" aria-hidden="true">
           <ExperienceMorphBackground
             images={BACKGROUND_IMAGES}
-            activeIndex={activeBgIndex}
+            activeIndex={activeIndex}
             reducedMotion={reducedMotion}
-            duration={1200}
+            duration={1050}
+            axis="horizontal"
           />
         </div>
 
@@ -473,67 +391,211 @@ export function Experience({ className }: { className?: string }) {
         {/* Layer 1: Top-left screen-blended texture */}
         <div className="exp-texture" aria-hidden="true" />
 
-        {/* Layer 2: Top & bottom theme-matched gradient overlays for seamless section transitions */}
+        {/* Layer 2: Theme-matched top & bottom gradient overlays */}
         <div className="exp-edge-fade exp-edge-fade--top" aria-hidden="true" />
         <div
           className="exp-edge-fade exp-edge-fade--bottom"
           aria-hidden="true"
         />
 
-        {/* Layer 3: Editorial intro + horizontal experience cards */}
-        <div className="exp-content">
-          <header className="exp-intro-mobile">
-            <p className="exp-eyebrow">
-              <span>{experienceHeader.index}</span>
-              <span aria-hidden="true" className="exp-eyebrow-sep">
-                /
-              </span>
-              <span>{experienceHeader.eyebrow}</span>
-            </p>
-            <h2 className="exp-heading">{experienceHeader.heading}</h2>
-            <p className="exp-intro-copy">{experienceHeader.intro}</p>
-            <p className="exp-hint" aria-hidden="true">
-              <span className="exp-hint-dot" />
-              <span>Drag to explore · Tap card for details</span>
-            </p>
-          </header>
+        {/* Layer 3: Pinned Split Stage (Desktop) & Vertical Stack (Mobile) */}
+        <div className="exp-shell">
+          {/* Desktop Fixed Split-Stage */}
+          <div className="exp-split">
+            {/* Left Side: Brief explanation of active experience + step navigation */}
+            <div className="exp-left">
+              <div className="exp-story-stack">
+                {experiences.map((experience, index) => {
+                  const isActive = index === activeIndex
+                  const state = getSlideState(index, activeIndex)
 
-          <div
-            ref={listRef}
-            className="exp-list"
-            data-dragging={isDragging ? "true" : undefined}
-          >
-            <div ref={trackRef} className="exp-track">
-              <header className="exp-intro-desktop">
-                <p className="exp-eyebrow">
-                  <span>{experienceHeader.index}</span>
-                  <span aria-hidden="true" className="exp-eyebrow-sep">
-                    /
-                  </span>
-                  <span>{experienceHeader.eyebrow}</span>
-                </p>
-                <h2 id={headingId} className="exp-heading">
-                  {experienceHeader.heading}
-                </h2>
-                <p className="exp-intro-copy">{experienceHeader.intro}</p>
-                <p className="exp-hint" aria-hidden="true">
-                  <span className="exp-hint-dot" />
-                  <span>Scroll to explore · Click card for details</span>
-                </p>
-              </header>
+                  return (
+                    <article
+                      key={experience.id}
+                      className="exp-story"
+                      data-state={state}
+                      aria-hidden={!isActive}
+                      inert={!isActive}
+                    >
+                      <div className="exp-story-meta">
+                        <span className="exp-story-type">
+                          {experience.type === "work"
+                            ? "Work Experience"
+                            : "Organization"}
+                        </span>
+                        <span className="exp-story-dot" aria-hidden="true" />
+                        <span className="exp-story-duration">
+                          {experience.duration}
+                        </span>
+                      </div>
 
-              {experiences.map((experience, index) => (
-                <ExperienceCard
-                  key={experience.id}
-                  experience={experience}
-                  cardRef={(node) => {
-                    cardRefs.current[index] = node
-                  }}
-                  wasDraggedRef={wasDraggedRef}
-                  onSelect={setSelectedExperience}
-                />
-              ))}
+                      <div className="exp-story-titles">
+                        <h3 className="exp-story-company">
+                          {experience.company}
+                        </h3>
+                        <p className="exp-story-role">{experience.role}</p>
+                      </div>
+
+                      <div className="exp-story-summary">
+                        {experience.summary.map((paragraph, pIndex) => (
+                          <p key={pIndex}>{paragraph}</p>
+                        ))}
+                      </div>
+                    </article>
+                  )
+                })}
+              </div>
+
+              <div className="exp-nav">
+                <div
+                  ref={progressBarRef}
+                  className="exp-progress-track"
+                  aria-hidden="true"
+                >
+                  <div className="exp-progress-fill" />
+                </div>
+
+                <nav
+                  className="exp-step-list"
+                  aria-label="Experience timeline navigation"
+                >
+                  {experiences.map((experience, index) => {
+                    const isActive = index === activeIndex
+                    return (
+                      <button
+                        key={experience.id}
+                        type="button"
+                        className="exp-step-btn"
+                        data-active={isActive ? "true" : undefined}
+                        aria-current={isActive ? "step" : undefined}
+                        onClick={() => handleStepSelect(index)}
+                      >
+                        <span className="exp-step-index">{pad(index + 1)}</span>
+                        <span className="exp-step-label">
+                          {experience.wordmark}
+                        </span>
+                      </button>
+                    )
+                  })}
+                </nav>
+              </div>
             </div>
+
+            {/* Right Side: Fixed-position Image + Compact Info Card */}
+            <div className="exp-right">
+              <button
+                type="button"
+                className="exp-card"
+                aria-label={`View full details for ${activeExperience.role} at ${activeExperience.company}`}
+                onClick={() => setSelectedExperience(activeExperience)}
+              >
+                <span className="exp-card-media">
+                  {experiences.map((experience, index) => {
+                    const state = getSlideState(index, activeIndex)
+                    return (
+                      <span
+                        key={experience.id}
+                        className="exp-card-photo-layer"
+                        data-state={state}
+                        aria-hidden={index !== activeIndex}
+                      >
+                        <Image
+                          src={experience.backgroundImage}
+                          alt={experience.company}
+                          fill
+                          sizes="(min-width: 1025px) 32vw, 90vw"
+                          className="exp-card-photo"
+                          draggable={false}
+                        />
+                      </span>
+                    )
+                  })}
+                </span>
+
+                <span className="exp-card-content">
+                  <span className="exp-card-body-stack">
+                    {experiences.map((experience, index) => {
+                      const isActive = index === activeIndex
+                      const state = getSlideState(index, activeIndex)
+
+                      return (
+                        <span
+                          key={experience.id}
+                          className="exp-card-slide"
+                          data-state={state}
+                          aria-hidden={!isActive}
+                        >
+                          <ExperienceCardInfo experience={experience} />
+                        </span>
+                      )
+                    })}
+                  </span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          {/* Mobile / Tablet Vertical Editorial Stack */}
+          <div className="exp-mobile-list">
+            {experiences.map((experience, index) => (
+              <article
+                key={experience.id}
+                ref={(node) => {
+                  mobileItemRefs.current[index] = node
+                }}
+                data-exp-index={index}
+                className="exp-mobile-item"
+              >
+                <div className="exp-mobile-story">
+                  <div className="exp-story-meta">
+                    <span className="exp-mobile-index">{pad(index + 1)}</span>
+                    <span className="exp-story-dot" aria-hidden="true" />
+                    <span className="exp-story-type">
+                      {experience.type === "work"
+                        ? "Work Experience"
+                        : "Organization"}
+                    </span>
+                    <span className="exp-story-dot" aria-hidden="true" />
+                    <span className="exp-story-duration">
+                      {experience.duration}
+                    </span>
+                  </div>
+
+                  <div className="exp-story-titles">
+                    <h3 className="exp-story-company">{experience.company}</h3>
+                    <p className="exp-story-role">{experience.role}</p>
+                  </div>
+
+                  <div className="exp-story-summary">
+                    {experience.summary.map((paragraph, pIndex) => (
+                      <p key={pIndex}>{paragraph}</p>
+                    ))}
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  className="exp-card exp-card--mobile"
+                  aria-label={`View full details for ${experience.role} at ${experience.company}`}
+                  onClick={() => setSelectedExperience(experience)}
+                >
+                  <span className="exp-card-media exp-card-media--mobile">
+                    <Image
+                      src={experience.backgroundImage}
+                      alt={experience.company}
+                      fill
+                      sizes="(min-width: 768px) 84vw, 94vw"
+                      className="exp-card-photo"
+                      draggable={false}
+                    />
+                  </span>
+
+                  <span className="exp-card-content exp-card-content--mobile">
+                    <ExperienceCardInfo experience={experience} />
+                  </span>
+                </button>
+              </article>
+            ))}
           </div>
         </div>
       </div>
