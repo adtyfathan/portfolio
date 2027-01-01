@@ -212,11 +212,11 @@ function CoverGeo(props: SVGProps<SVGSVGElement>) {
   )
 }
 
-function CoverGrid(props: SVGProps<SVGSVGElement>) {
-  const nodes = Array.from({ length: 20 }, (_, index) => ({
-    x: 20 + (index % 5) * 15,
-    y: 84 + Math.floor(index / 5) * 11,
-    active: index === 7 || index === 12 || index === 13,
+function CoverAutomation(props: SVGProps<SVGSVGElement>) {
+  const slots = Array.from({ length: 12 }, (_, index) => ({
+    x: 16 + (index % 4) * 18,
+    y: 90 + Math.floor(index / 4) * 13,
+    active: index === 2 || index === 5 || index === 9,
   }))
 
   return (
@@ -227,23 +227,31 @@ function CoverGrid(props: SVGProps<SVGSVGElement>) {
       {...props}
     >
       <rect width="100" height="139" fill="#d3e6f1" />
-      <path
-        d="M50 95 L50 106 L65 106"
-        fill="none"
-        stroke="#7eb1ce"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+      <rect
+        x="11"
+        y="83"
+        width="78"
+        height="46"
+        rx="4"
+        fill="#e5f1f8"
+        stroke="#9dc3da"
+        strokeWidth="1.6"
       />
-      {nodes.map((node) => (
-        <circle
-          key={`${node.x}-${node.y}`}
-          cx={node.x}
-          cy={node.y}
-          r={node.active ? 4.6 : 3.2}
-          fill={node.active ? "#ff9f80" : "#a3c8de"}
+      {slots.map((slot) => (
+        <rect
+          key={`${slot.x}-${slot.y}`}
+          x={slot.x}
+          y={slot.y}
+          width="12"
+          height="8"
+          rx="2"
+          fill={slot.active ? "#ff7457" : "#a3c8de"}
         />
       ))}
+      <path
+        d="M78 68 L80.5 74.5 L87 77 L80.5 79.5 L78 86 L75.5 79.5 L69 77 L75.5 74.5 Z"
+        fill="#4b83a6"
+      />
     </svg>
   )
 }
@@ -277,10 +285,10 @@ function CoverVision(props: SVGProps<SVGSVGElement>) {
 }
 
 const COVER_ART: Record<DossierArt, typeof CoverQuiz> = {
+  automation: CoverAutomation,
+  vision: CoverVision,
   quiz: CoverQuiz,
   geo: CoverGeo,
-  grid: CoverGrid,
-  vision: CoverVision,
 }
 
 function measureKerning(element: HTMLElement, text: string) {

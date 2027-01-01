@@ -27,14 +27,17 @@ export const metadata: Metadata = {
     template: "%s | Aditya Fathan",
   },
   description:
-    "Portfolio of Aditya Fathan Naufaldi — Fullstack Web Developer in Jakarta building scalable web systems, real-time apps, payment integrations, and AI-powered products.",
+    "Portfolio of Aditya Fathan Naufaldi — Fullstack Web Developer in Jakarta building enterprise ERP systems, real-time apps, AIoT solutions, and AI-powered products.",
   keywords: [
     "Aditya Fathan",
     "Aditya Fathan Naufaldi",
     "Fullstack Web Developer",
     "Backend Engineer",
     "Next.js",
+    "NestJS",
     "Laravel",
+    "Python",
+    "AI Automation",
     "TypeScript",
     "Portfolio",
   ],
@@ -42,7 +45,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Aditya Fathan — Fullstack Web Developer",
     description:
-      "Fullstack Web Developer based in Jakarta, Indonesia — crafting scalable backends, real-time applications, and AI-powered web products.",
+      "Fullstack Web Developer based in Jakarta, Indonesia — crafting enterprise ERP backends, real-time applications, and AI-powered web products.",
     type: "website",
     locale: "en_US",
   },
@@ -50,7 +53,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Aditya Fathan — Fullstack Web Developer",
     description:
-      "Fullstack Web Developer based in Jakarta, Indonesia — crafting scalable backends, real-time applications, and AI-powered web products.",
+      "Fullstack Web Developer based in Jakarta, Indonesia — crafting enterprise ERP backends, real-time applications, and AI-powered web products.",
   },
 }
 

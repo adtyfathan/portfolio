@@ -123,7 +123,17 @@ export const techItems: TechItem[] = [
     tagline: "Grid, motion & fluid layout",
   },
 
-  /* ----------------------------- Backend (6) ------------------------------ */
+  /* ----------------------------- Backend (7) ------------------------------ */
+  {
+    id: "nestjs",
+    name: "NestJS",
+    category: "backend",
+    categoryLabel: "Backend",
+    icon: "/images/tech/nest.webp",
+    monogram: "NS",
+    tagline: "Modular TypeScript APIs & ERP",
+    core: true,
+  },
   {
     id: "laravel",
     name: "Laravel",
@@ -178,7 +188,7 @@ export const techItems: TechItem[] = [
     categoryLabel: "Backend & AI",
     icon: "/images/tech/python.webp",
     monogram: "PY",
-    tagline: "Flask · TensorFlow · OpenCV",
+    tagline: "AIoT · TensorFlow · OpenCV",
     core: true,
   },
 

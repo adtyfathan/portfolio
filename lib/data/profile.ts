@@ -4,7 +4,7 @@ export interface HeroNavItem {
   active?: boolean
 }
 
-export type DossierArt = "quiz" | "geo" | "grid" | "vision"
+export type DossierArt = "automation" | "vision" | "quiz" | "geo"
 
 export interface HeroDossier {
   slug: string
@@ -84,10 +84,10 @@ export const heroNav: {
 }
 
 export const heroIntro = {
-  roles: ["Fullstack", "Backend", "AI Enthusiast"],
+  roles: ["Fullstack", "Mobile", "AI Engineering"],
   headline: ["Building scalable", "web systems &", "smart products."],
   description:
-    "Informatics student & Fullstack Web Developer in Jakarta — shipping real-time apps, payment systems, and AI tools.",
+    "Informatics student & Fullstack Web Developer in Jakarta, shipping enterprise ERP systems, real-time apps, and AI tools.",
   secondaryAction: {
     label: "Download CV",
     href: profile.cvUrl,
@@ -96,6 +96,40 @@ export const heroIntro = {
 } as const
 
 export const heroDossiers: HeroDossier[] = [
+  {
+    slug: "gana-ai",
+    label: "AI Automation",
+    title: "Gana AI",
+    coverLines: ["Gana", "AI", "Studio"],
+    topics: ["Laravel", "AI / LLM"],
+    art: "automation",
+    colors: {
+      cover: "#d3e6f1",
+      type: "#182733",
+      spine: "#4b83a6",
+    },
+    chapter: "Case Study 01",
+    chapterTitle: "Auto Marketing",
+    text: "AI social media automation for Instagram & TikTok generating 1-month content plans, auto-publishing, and real-time anti-gambling moderation.",
+    href: "#projects",
+  },
+  {
+    slug: "signify",
+    label: "Fullstack + AI",
+    title: "Signify",
+    coverLines: ["Signify", "Vision", "Web"],
+    topics: ["React", "CNN 98%"],
+    art: "vision",
+    colors: {
+      cover: "#e2daf0",
+      type: "#241d33",
+      spine: "#7c67ad",
+    },
+    chapter: "Case Study 02",
+    chapterTitle: "Sign Vision",
+    text: "Gamified sign-language learning web app built with Laravel, React, and a 98%-accuracy Python CNN classifying 26 BISINDO signs live.",
+    href: "#projects",
+  },
   {
     slug: "devquiz",
     label: "Flagship Build",
@@ -108,7 +142,7 @@ export const heroDossiers: HeroDossier[] = [
       type: "#2b1d17",
       spine: "#ff4829",
     },
-    chapter: "Case Study 01",
+    chapter: "Case Study 03",
     chapterTitle: "Live Arena",
     text: "Real-time multiplayer quiz platform engineered with Laravel, Livewire, WebSockets, and REST APIs for instant room sync.",
     href: "#projects",
@@ -125,43 +159,9 @@ export const heroDossiers: HeroDossier[] = [
       type: "#1b281d",
       spine: "#5a8a63",
     },
-    chapter: "Case Study 02",
+    chapter: "Case Study 04",
     chapterTitle: "Geospatial",
     text: "Geospatial data purchasing system built at BIG with Laravel, Livewire, verified Midtrans checkout, and Chart.js survey insights.",
-    href: "#projects",
-  },
-  {
-    slug: "digiyok-lms",
-    label: "Backend Scale",
-    title: "Digiyok LMS",
-    coverLines: ["Digiyok", "LMS", "Core"],
-    topics: ["MySQL 200+", "Reverb"],
-    art: "grid",
-    colors: {
-      cover: "#d3e6f1",
-      type: "#182733",
-      spine: "#4b83a6",
-    },
-    chapter: "Case Study 03",
-    chapterTitle: "200+ Tables",
-    text: "Backend engineering for Sekolah Digiyok LMS using Laravel Reverb and Eloquent ORM across a 200+ table relational schema.",
-    href: "#projects",
-  },
-  {
-    slug: "signify",
-    label: "Fullstack + AI",
-    title: "Signify",
-    coverLines: ["Signify", "Vision", "Web"],
-    topics: ["React", "OpenCV"],
-    art: "vision",
-    colors: {
-      cover: "#e2daf0",
-      type: "#241d33",
-      spine: "#7c67ad",
-    },
-    chapter: "Case Study 04",
-    chapterTitle: "Sign Vision",
-    text: "Interactive sign-language learning web app pairing Laravel and React with Python computer vision for real-time gesture feedback.",
     href: "#projects",
   },
 ]
@@ -182,10 +182,10 @@ export const heroDispatch: HeroDispatch = {
   sealing: "Dispatched",
   counter: "Note",
   messages: [
-    "At Digiyok, I worked across a 200+ table MySQL schema with Laravel & Reverb — keeping backend features clean under scale.",
-    "At Badan Informasi Geospasial, I built SIGESIT with Midtrans payment verification and live Chart.js survey dashboards.",
-    "As an Informatics Lab Assistant at UNSOED, I mentored 40+ students in Web Dev & OS with 95% achieving top final grades.",
-    "From fullstack Laravel & Next.js systems to 98%-accuracy CNN models, I build software that stays clear, fast, and dependable.",
+    "At Wiratek Solusi Asia, I build NestJS & Next.js ERPs (>1M rows, 90% faster), 8-role RBAC, and <1s WhatsApp AIoT systems.",
+    "Built Gana AI to automate 1-month Instagram & TikTok campaigns with auto-publishing and real-time anti-gambling moderation.",
+    "Mentored 40+ Web Programming students at UNSOED (95% top results) and built verified Midtrans & 200+ table LMS backends.",
+    "From enterprise NestJS & Laravel systems to 98%-accuracy BISINDO CNN models, I ship software that stays fast and dependable.",
   ],
 }
 

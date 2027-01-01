@@ -35,6 +35,56 @@ export const projectsHeader = {
 
 export const projects: Project[] = [
   {
+    slug: "gana-ai",
+    title: "Gana AI — AI Social Media Marketing Automation",
+    shortTitle: "Gana AI",
+    tagline: "AI-Powered Social Media Marketing Automation Platform",
+    summary:
+      "AI marketing automation platform for Instagram & TikTok generating full 1-month content plans, automated publishing, and real-time anti-gambling comment moderation.",
+    overview:
+      "Gana AI automates end-to-end social media marketing for businesses on Instagram and TikTok. Combining a Laravel and React web platform with Python AI pipelines, it generates complete 1-month content calendars tailored to each business profile, publishes directly to connected accounts, and guards comment sections against online gambling spam in real time.",
+    highlights: [
+      "Built an AI content planner for Instagram and TikTok that generates full 1-month calendars (captions, images, videos, and posting schedules) based on business profiles with manual editing support.",
+      "Implemented automated scheduling and direct publishing integrated with user social media accounts to maintain consistent posting cadences.",
+      "Engineered real-time anti-online-gambling comment moderation that automatically detects and removes gambling-promotion comments immediately after posting.",
+    ],
+    category: "AI / ML",
+    year: "2026",
+    role: "Fullstack & AI Developer",
+    technologies: [
+      "Laravel",
+      "React",
+      "Python",
+      "AI / LLM API",
+      "Instagram & TikTok API",
+    ],
+    image: "/images/projects/gana.webp",
+    githubUrl: "https://github.com/adtyfathan/GanaAI",
+    featured: true,
+  },
+  {
+    slug: "signify",
+    title: "Signify — Sign Language Learning Website",
+    shortTitle: "Signify",
+    tagline: "Gamified BISINDO Sign Language Platform + CNN Vision",
+    summary:
+      "Gamified sign language learning platform built with Laravel, React, and Python featuring a 98%-accuracy CNN model classifying 26 BISINDO hand signs in real time.",
+    overview:
+      "Signify makes Indonesian Sign Language (BISINDO) learning engaging and interactive by combining gamification mechanics with applied deep learning. Pairing a React frontend and Laravel backend with a Python CNN inference pipeline, learners practice all 26 hand signs with immediate real-time classification feedback.",
+    highlights: [
+      "Developed a sign language learning platform using Laravel, React, and Python enhanced with gamification elements to boost learner engagement and retention.",
+      "Built and integrated a CNN-based machine learning model capable of detecting and classifying 26 BISINDO hand signs in real time with 98% classification accuracy.",
+      "Designed approachable, interactive lesson modules allowing beginners to practice hand gestures independently with instant visual feedback.",
+    ],
+    category: "AI / ML",
+    year: "2025",
+    role: "Fullstack & ML Developer",
+    technologies: ["Laravel", "React", "Python", "CNN", "Computer Vision"],
+    image: "/images/projects/signify.webp",
+    githubUrl: "https://github.com/adtyfathan/signify",
+    featured: true,
+  },
+  {
     slug: "devquiz",
     title: "DevQuiz — Multiplayer Quiz Website",
     shortTitle: "DevQuiz",
@@ -64,11 +114,11 @@ export const projects: Project[] = [
     summary:
       "Public geospatial dataset storefront developed at Badan Informasi Geospasial with verified Midtrans checkout and Chart.js satisfaction analytics.",
     overview:
-      "Built during my Fullstack Web Developer internship at Badan Informasi Geospasial (BIG), SIGESIT streamlines how researchers and institutions browse, order, and pay for official geospatial datasets while giving administrators real-time public service survey analytics.",
+      "Built during my Fullstack Web Developer internship at Badan Informasi Geospasial (BIG), SIGESIT digitalizes manual geospatial ordering workflows so researchers and institutions can browse, order, and pay for official datasets while giving administrators real-time public service survey analytics.",
     highlights: [
-      "Developed a responsive geospatial dataset ordering workflow using Laravel, Livewire, and Tailwind CSS.",
-      "Integrated Midtrans Payment Gateway for secure, automated, and verified online transactions.",
-      "Created interactive public satisfaction survey visualizations and reporting dashboards with Chart.js.",
+      "Developed a modern, responsive geospatial dataset purchasing workflow using Laravel, Livewire, and Tailwind CSS.",
+      "Integrated Midtrans Payment Gateway for secure, automated, and verified online transactions without manual payment checks.",
+      "Created public satisfaction survey visualizations and reporting charts with Chart.js.",
     ],
     category: "Fullstack",
     year: "2025",
@@ -84,21 +134,21 @@ export const projects: Project[] = [
     shortTitle: "Digiyok LMS",
     tagline: "K–12 E-Learning Platform Backend",
     summary:
-      "Backend features and real-time Laravel Reverb workflows integrated into an active 200+ table relational MySQL database for Sekolah Digiyok.",
+      "Laravel backend CRUD modules and efficient Eloquent ORM workflows integrated into an active 200+ table relational SQL database for Sekolah Digiyok.",
     overview:
-      "Engineered during my Backend Web Developer internship at Digiyok, this Learning Management System serves elementary through high-school students and educators with course management, assignments, and live updates built on top of a large-scale production relational database.",
+      "Engineered during my Backend Web Developer internship at Digiyok, this Learning Management System serves elementary through high-school students (SD, SMP, SMA) with structured course workflows built on top of a large-scale production relational database.",
     highlights: [
-      "Implemented structured CRUD modules in Laravel integrated cleanly into an existing 200+ table MySQL schema.",
-      "Optimized backend queries and relational data access across complex models using Eloquent ORM.",
-      "Added real-time classroom notifications with Laravel Reverb while collaborating via Git team workflows.",
+      "Implemented structured CRUD operations in Laravel on a SQL database integrated cleanly with 200+ relational tables in a live production system.",
+      "Built efficient backend database query pipelines across complex relational models using Eloquent ORM.",
+      "Collaborated across the engineering team via Git workflows to ship LMS modules reliably on schedule.",
     ],
     category: "Backend",
     year: "2025",
     role: "Backend Web Developer Intern",
-    technologies: ["Laravel", "MySQL", "Reverb", "WebSocket", "Bootstrap"],
+    technologies: ["Laravel", "MySQL", "Eloquent ORM", "SQL", "Git"],
     image: "/images/projects/lms.webp",
     githubUrl: "https://github.com/adtyfathan/lms",
-    featured: true,
+    featured: false,
   },
   {
     slug: "autoboost",
@@ -143,28 +193,6 @@ export const projects: Project[] = [
     image: "/images/projects/digitscan.webp",
     githubUrl: "https://github.com/adtyfathan/DigitScan",
     featured: false,
-  },
-  {
-    slug: "signify",
-    title: "Signify — Sign Language Learning Website",
-    shortTitle: "Signify",
-    tagline: "Interactive Sign Language Learning + Vision",
-    summary:
-      "Sign language learning platform combining Laravel, React, and Python computer vision to deliver real-time hand gesture feedback.",
-    overview:
-      "Signify bridges accessible language education with applied computer vision. Pairing a React frontend and Laravel backend with a Python vision pipeline, learners can study structured lessons and practice sign gestures interactively.",
-    highlights: [
-      "Paired a React interactive learning frontend with a Laravel API backend for lessons and progress tracking.",
-      "Connected Python computer vision inference to recognize hand signs and provide immediate learner feedback.",
-      "Designed approachable lesson modules tailored for beginners practicing sign language independently.",
-    ],
-    category: "AI / ML",
-    year: "2025",
-    role: "Fullstack & Vision Developer",
-    technologies: ["Laravel", "React", "Python", "Computer Vision"],
-    image: "/images/projects/signify.webp",
-    githubUrl: "https://github.com/adtyfathan/signify",
-    featured: true,
   },
   {
     slug: "nutralis",
