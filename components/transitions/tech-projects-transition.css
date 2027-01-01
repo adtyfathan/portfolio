@@ -1,0 +1,172 @@
+/* Scroll-driven Vermilion circular bridge & shutter text between Tech Stack and Projects */
+
+.circle-bridge {
+  --circle-fill: var(--brand);
+  --circle-ink: var(--brand-foreground);
+  --circle-ink-dark: #171412;
+  --circle-slice-dark: #171412;
+
+  position: relative;
+  width: 100%;
+}
+
+/* Hidden 100svh probe for stable viewport measurement immune to mobile toolbar jitter */
+.circle-bridge-svh-probe {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100svh;
+  pointer-events: none;
+  visibility: hidden;
+  z-index: -1;
+}
+
+/* Document anchors hoisted outside sticky wrappers so #tech-stack & #projects stay exact */
+.circle-bridge-anchor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+/* Outgoing Tech Stack runway track */
+.circle-bridge-from-track {
+  position: relative;
+  z-index: 2;
+}
+
+.circle-bridge-from-sticky {
+  position: sticky;
+  top: var(--circle-from-top, 0px);
+  isolation: isolate;
+}
+
+.circle-bridge-spacer {
+  pointer-events: none;
+}
+
+/* Incoming Projects track: overlaps upward by 100svh so rect.top === 0 at midpoint */
+.circle-bridge-to-track {
+  position: relative;
+  z-index: 1;
+  margin-top: calc(-1 * var(--circle-overlap-px, 0px));
+}
+
+.circle-bridge-to-sticky {
+  position: relative;
+}
+
+.circle-bridge-to-spacer {
+  display: none;
+  pointer-events: none;
+}
+
+/* Mobile / Tablet (< 1024px matches Projects & TechStack breakpoint): pin grid during uncover */
+@media (max-width: 1023px) {
+  .circle-bridge-to-sticky {
+    position: sticky;
+    top: 0;
+  }
+
+  .circle-bridge-to-spacer {
+    display: block;
+  }
+}
+
+/* Full-viewport Vermilion circular overlay (below z-50 dialogs & hero splash) */
+.circle-bridge-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  visibility: hidden;
+  contain: strict;
+}
+
+.circle-bridge-surface {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+  background: var(--circle-fill);
+  will-change: clip-path;
+  clip-path: circle(0px at 50% 50%);
+  user-select: none;
+}
+
+/* Clean minimal shutter headline ("The Works.") */
+.circle-bridge-shutter {
+  margin: 0;
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(2.5rem, 10.8vw, 10rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.circle-bridge-shutter-char {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+}
+
+.circle-bridge-shutter-main,
+.circle-bridge-shutter-slice {
+  display: block;
+  padding: 0.08em 0.025em;
+}
+
+.circle-bridge-shutter-main {
+  color: var(--circle-ink);
+  will-change: opacity, filter;
+}
+
+.circle-bridge-shutter-main--dark {
+  color: var(--circle-ink-dark);
+}
+
+.circle-bridge-shutter-slice {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.circle-bridge-shutter-slice--dark {
+  color: var(--circle-slice-dark);
+}
+
+.circle-bridge-shutter-slice--light {
+  color: var(--circle-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .circle-bridge-from-sticky,
+  .circle-bridge-to-sticky {
+    position: relative;
+    top: auto;
+  }
+
+  .circle-bridge-spacer,
+  .circle-bridge-to-spacer {
+    display: none;
+  }
+
+  .circle-bridge-to-track {
+    margin-top: 0;
+  }
+
+  .circle-bridge-overlay {
+    display: none;
+  }
+}

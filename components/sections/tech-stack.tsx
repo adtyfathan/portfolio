@@ -66,7 +66,13 @@ function useMediaQuery(query: string): boolean {
   )
 }
 
-export function TechStack({ className }: { className?: string }) {
+export function TechStack({
+  className,
+  sectionId = "tech-stack",
+}: {
+  className?: string
+  sectionId?: string | null
+}) {
   const uid = React.useId().replace(/:/g, "")
   const [filter, setFilter] = React.useState<TechFilterId>("core")
 
@@ -252,7 +258,7 @@ export function TechStack({ className }: { className?: string }) {
 
   return (
     <section
-      id="tech-stack"
+      id={sectionId ?? undefined}
       ref={sectionRef}
       className={cn("ts-section", className)}
       aria-labelledby={headingId}
@@ -264,7 +270,7 @@ export function TechStack({ className }: { className?: string }) {
         className="ts-roll-track"
         style={{ height: `${trackHeightSvh}svh` }}
       >
-        <div className="ts-roll-sticky">
+        <div className="ts-roll-sticky" data-transition-stage="tech">
           <div className="ts-wrap">
             <header className="ts-head">
               <div>
@@ -286,7 +292,7 @@ export function TechStack({ className }: { className?: string }) {
           <div ref={stageRef} className="ts-roll-stage" aria-hidden="true">
             <div className="ts-axis-guide">
               <span className="ts-axis-line" />
-              <span className="ts-axis-dot" />
+              <span className="ts-axis-dot" data-transition-origin="tech-dot" />
               <span className="ts-axis-line" />
             </div>
 

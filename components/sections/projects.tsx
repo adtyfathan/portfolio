@@ -31,7 +31,13 @@ function useMediaQuery(query: string): boolean {
   )
 }
 
-export function Projects({ className }: { className?: string }) {
+export function Projects({
+  className,
+  sectionId = "projects",
+}: {
+  className?: string
+  sectionId?: string | null
+}) {
   const uid = React.useId().replace(/:/g, "")
   const [selectedProject, setSelectedProject] = React.useState<Project | null>(
     null
@@ -45,7 +51,7 @@ export function Projects({ className }: { className?: string }) {
 
   return (
     <section
-      id="projects"
+      id={sectionId ?? undefined}
       className={cn("prj-section", className)}
       aria-labelledby={headingId}
     >

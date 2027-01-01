@@ -5,6 +5,7 @@ import { Hero } from "@/components/sections/hero"
 import { Projects } from "@/components/sections/projects"
 import { TechStack } from "@/components/sections/tech-stack"
 import { AboutExperienceTransition } from "@/components/transitions/about-experience-transition"
+import { TechProjectsTransition } from "@/components/transitions/tech-projects-transition"
 
 export default function Page() {
   return (
@@ -14,8 +15,10 @@ export default function Page() {
           about={<Hero sectionId={null} />}
           experience={<Experience />}
         />
-        <TechStack />
-        <Projects />
+        <TechProjectsTransition
+          techStack={<TechStack sectionId={null} />}
+          projects={<Projects sectionId={null} />}
+        />
         <Contact />
       </main>
       <Footer />

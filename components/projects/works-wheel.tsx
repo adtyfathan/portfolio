@@ -12,6 +12,7 @@
 import * as React from "react"
 import Image from "next/image"
 
+import { useProjectsLeadIn } from "@/components/transitions/tech-projects-transition"
 import type { Project } from "@/lib/data/projects"
 import { cn } from "@/lib/utils"
 
@@ -103,6 +104,13 @@ export function WorksWheel({
   const [inDrum, setInDrum] = React.useState(false)
   const [stage, setStage] = React.useState<Stage>({ w: 0, h: 0 })
 
+  const leadInPx = useProjectsLeadIn()
+  const leadInRef = React.useRef(leadInPx)
+
+  React.useLayoutEffect(() => {
+    leadInRef.current = leadInPx
+  }, [leadInPx])
+
   const count = items.length
   const last = Math.max(count - 1, 0)
   const maxTurn = last + 1
@@ -144,8 +152,9 @@ export function WorksWheel({
     const track = trackRef.current
     if (!track || maxTurn <= 0) return 0
     const rect = track.getBoundingClientRect()
-    const scrollable = Math.max(1, track.offsetHeight - window.innerHeight)
-    const progress = clamp(-rect.top / scrollable, 0, 1)
+    const leadIn = leadInRef.current
+    const scrollable = Math.max(1, track.offsetHeight - window.innerHeight - leadIn)
+    const progress = clamp((-rect.top - leadIn) / scrollable, 0, 1)
     const mapped = clamp((progress - DWELL) / (1 - 2 * DWELL), 0, 1)
     return mapped * maxTurn
   }, [maxTurn])
@@ -162,9 +171,13 @@ export function WorksWheel({
             ? 1
             : DWELL + (clampedTurn / maxTurn) * (1 - 2 * DWELL)
       const trackTop = track.getBoundingClientRect().top + window.scrollY
-      const scrollable = Math.max(1, track.offsetHeight - window.innerHeight)
+      const leadIn = leadInRef.current
+      const scrollable = Math.max(
+        1,
+        track.offsetHeight - window.innerHeight - leadIn
+      )
       window.scrollTo({
-        top: trackTop + progress * scrollable,
+        top: trackTop + leadIn + progress * scrollable,
         behavior: "smooth",
       })
     },
@@ -196,7 +209,7 @@ export function WorksWheel({
       window.removeEventListener("resize", syncImmediate)
       window.clearTimeout(settling.current)
     }
-  }, [readScrollTurn])
+  }, [readScrollTurn, leadInPx])
 
   /* Single rAF pass — identical transform math & easing to reference/works-wheel.tsx */
   React.useEffect(() => {
@@ -260,9 +273,14 @@ export function WorksWheel({
     <div
       ref={trackRef}
       className={cn("ww-track", className)}
-      style={{ height: `${trackHeightSvh}svh` }}
+      style={{
+        height:
+          leadInPx > 0
+            ? `calc(${trackHeightSvh}svh + ${leadInPx}px)`
+            : `${trackHeightSvh}svh`,
+      }}
     >
-      <div className="ww-sticky">
+      <div className="ww-sticky" data-transition-stage="projects">
         <header className="ww-corner-head">
           <p className="ww-eyebrow">
             <span>{eyebrowIndex}</span>
@@ -369,7 +387,11 @@ export function WorksWheel({
         >
           <span>
             {label}
-            <span className="ww-dot" aria-hidden="true">
+            <span
+              className="ww-dot"
+              data-transition-origin="projects-dot"
+              aria-hidden="true"
+            >
               .
             </span>
           </span>
